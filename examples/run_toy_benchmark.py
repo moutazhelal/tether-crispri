@@ -50,7 +50,10 @@ from tether.predict import build_option_basis
 
 
 def main() -> None:
-    """Compare B1a, CPOOL and Tether-v1 on one unseen synthetic study."""
+    """Compare B1a (equal-weight mean), CPOOL (calibrated shrinkage pooling), and
+    Tether-v1 (CPOOL + cosine-loss bounded MLP residual) on one unseen synthetic study
+    using response-weighted pseudobulk MSE (WMSE-pb) and plain MSE.
+    """
     start = perf_counter()
     torch.set_num_threads(1)
     torch.manual_seed(0)
@@ -83,8 +86,8 @@ def main() -> None:
             train_libs=pool_libs,
             gate=gate,
             genes=genes,
-            train_loss='wmse',
-            exclude_own=True,
+            train_loss='cos',
+            exclude_own=False,
             gain_band=0.25,
             resid_cap=0.10,
             epochs=2,

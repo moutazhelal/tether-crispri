@@ -1,6 +1,6 @@
-# DRAFT CITATION TEMPLATE — AWAITING AUTHOR CONFIRMATION (PUB-D031 / Fork A6)
+# DRAFT CITATION FILE — update ORCIDs, affiliations, date-released, and Zenodo DOI at v1.0.0
 cff-version: 1.2.0
-message: "DRAFT awaiting author confirmation (ORCIDs, licence, Zenodo DOI) before public release."
+message: "DRAFT awaiting final author confirmation (ORCIDs, affiliations, Zenodo DOI) before public v1.0.0 release."
 title: "tether-crispri: Calibrated Shrinkage Pooling and Empirical Transfer Boundaries for Zero-Shot CRISPRi Perturbation Prediction"
 type: software
 version: "1.0.0rc1"
@@ -15,7 +15,7 @@ authors:
     given-names: "Angela"
     affiliation: "Mildred Scheel Early Career Center (MSNZ), University Hospital Würzburg & Theodor Boveri Institute, University of Würzburg, Würzburg, Germany [CONFIRM]"
     # orcid: "https://orcid.org/0000-0000-0000-0000"  # [AUTHOR TO ADD ORCID]
-# license: MIT  # [AUTHOR TO CONFIRM: MIT vs Apache-2.0]
+license: MIT
 repository-code: "https://github.com/moutazhelal/tether-crispri"
 # doi: "10.5281/zenodo.XXXXXXX"  # [MINT ON ZENODO AT RELEASE]
 keywords:

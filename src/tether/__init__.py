@@ -1,4 +1,4 @@
-"""tether-crispri: Calibrated empirical-Bayes pooling (CPOOL) and bounded residual transfer (Tether)
+"""tether-crispri: Calibrated shrinkage pooling (CPOOL) and bounded residual transfer (Tether)
 for zero-shot cross-context CRISPRi perturbation response prediction.
 """
 from __future__ import annotations

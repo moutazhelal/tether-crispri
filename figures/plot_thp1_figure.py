@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Render publication-grade PUB-E03-THP1 blind 10x CRISPRi figure (3 panels, 178 x 142 mm, >= 7 pt).
+"""Render publication-grade PUB-E03-THP1 blind 10x CRISPRi figure (3 panels, 178 x 144 mm, >= 7 pt).
 
 Strict provenance & isolation:
   - Reads ONLY the four SHA-256-pinned JSON result files under
     `data/thp1_step6_results/`.
   - Standalone public figure script reading only local SHA-256-verified summary JSONs.
   - Typography >= 7.0 pt DejaVu Sans at 178 mm double-column width; harmonized
-    colorblind-safe palette from `figures/code/plot_bioinfo_4fig.py`.
+    colorblind-safe palette (defined inline below).
   - Respects every PUB-E03-THP1 reporting invariant:
       * Confirmatory Families P (CPOOL), A3 (Tether-v1), and V (Tether-v2)
         are visually separated and never combined into one verdict.

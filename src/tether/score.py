@@ -120,7 +120,7 @@ def split_half_drf(
     baseline_b: np.ndarray | None = None,
     calibration_bar: float = 0.20,
 ) -> dict:
-    """Split-half Duplicate Relative Fidelity (DRF) diagnostic for WMSE-pb and plain MSE.
+    """Split-half dynamic-range fraction (DRF) diagnostic for WMSE-pb and plain MSE.
 
     DRF = 1 - L(half_B, half_A) / L(baseline_B, half_A).
     Defaults `baseline_b` to `PM_B` (across-target mean of `Y_half_b`).

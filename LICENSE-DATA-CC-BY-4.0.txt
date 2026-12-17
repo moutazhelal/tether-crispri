@@ -1,15 +1,44 @@
-PROPOSED DATA LICENSE PLACEHOLDER — AWAITING AUTHOR DECISION (PUB-D031 / Fork A6)
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+Data Licence for Original Summary Tables and Figure Source Data
 
-Intended scope (pending explicit author approval before public upload):
-  - Original public figure source-data CSV tables, leak-stripped public summary
-    registries (excluding DefContext*/DefPair* and unreleased D/E/F profiles),
-    and JSON verification manifests: Creative Commons Attribution 4.0
-    International (CC BY 4.0).
-  - Pre-trained weights/tables derived from non-commercial upstream sources
-    remain partitioned under LICENSE-WEIGHTS-CC-BY-NC-SA-4.0.txt pending KOLF
-    conflict #2 resolution.
-  - Raw third-party Perturb-seq screens and Arc Virtual Cell Challenge bundles
-    are NOT redistributed; obtain directly from original accessions.
+Scope
+-----
+This licence applies to the original, author-generated data files distributed
+inside `data/` in `tether-crispri`:
+  - `data/figure_source_data/*.csv` (19 figure source-data summary tables)
+  - `data/public_numbers.yaml` (2,340 verified manuscript summary numbers;
+    15 per-context basal-expression and forecast entries for unreleased final
+    evaluation contexts D, E, and F are excluded)
+  - `data/thp1_step6_results/*.json` (4 SHA-256-pinned summary JSON files from
+    the completed blind THP-1 CRISPRi evaluation; no raw cell counts)
 
-Do not upload publicly until the human authors replace this placeholder with
-the confirmed full CC BY 4.0 legal text under PUB-D031 / Fork A6.
+It does NOT apply to:
+  - Python source code, tests, and scripts (licensed separately under the MIT
+    License in `LICENSE`).
+  - Future separately archived pre-trained model weights or derived source
+    tables built from non-commercial upstream datasets (see
+    `LICENSE-WEIGHTS-CC-BY-NC-SA-4.0.txt`; none are bundled in this repository).
+  - Raw third-party Perturb-seq screens or Arc Virtual Cell Challenge bundles,
+    which are NOT redistributed here and remain governed by their original
+    upstream licences and terms (see `DATA_ACCESSIONS.md`).
+
+Summary of Terms
+----------------
+You are free to:
+  - Share: copy and redistribute the covered material in any medium or format.
+  - Adapt: remix, transform, and build upon the covered material for any
+    purpose, even commercially.
+
+Under the following terms:
+  - Attribution: You must give appropriate credit, provide a link to the
+    licence, and indicate if changes were made (see `CITATION.cff` and
+    `README.md`).
+  - No additional restrictions: You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the licence
+    permits.
+
+Full Legal Code
+---------------
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Copyright (c) 2026 Moutaz Helal and Angela Riedel

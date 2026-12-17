@@ -404,7 +404,7 @@ def main(argv: list[str] | None = None) -> int:
     p_pred.add_argument("--sd-floor", type=float, default=DEFAULT_SD_FLOOR)
     p_pred.add_argument("--out", type=Path, required=True, help="Output archive path")
 
-    p_pil = sub.add_parser("calibrate-pilot", help="Row 818 closed-form 10-20-target destination pilot calibration")
+    p_pil = sub.add_parser("calibrate-pilot", help="Closed-form 10-20-target destination pilot calibration")
     p_pil.add_argument("--pilot-truth", type=Path, required=True, help="Pilot truth archive (y, G)")
     p_pil.add_argument("--basis", type=Path, required=True, help="Pilot basis archive (shared, option_rows[, b1a])")
     p_pil.add_argument("--ref-opt", type=int, default=7)
@@ -413,7 +413,7 @@ def main(argv: list[str] | None = None) -> int:
     p_pil.add_argument("--r6-guard", action=argparse.BooleanOptionalAction, default=True)
     p_pil.add_argument("--out", type=Path, required=True)
 
-    p_sc = sub.add_parser("score", help="Evaluate predictions (WMSE-pb, MSE, NMAE, Direction REACH@90%, DRF)")
+    p_sc = sub.add_parser("score", help="Evaluate predictions (WMSE-pb, MSE, NMAE, Direction REACH@90%%, DRF)")
     p_sc.add_argument("--pred", type=Path, required=True)
     p_sc.add_argument("--truth", type=Path, required=True)
     p_sc.add_argument("--baseline", type=Path, default=None)

@@ -1,4 +1,4 @@
-"""Nested out-of-study (opt, a) calibration and Row 818 closed-form 10-20-target
+"""Nested out-of-study (opt, a) calibration and closed-form 10-20-target
 destination pilot amplitude calibration (with optional R6 plain-MSE guard).
 """
 from __future__ import annotations
