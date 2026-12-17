@@ -1,0 +1,7 @@
+phase,job_units_ended,cpu_hours,wall_hours,units_with_wall_time,largest_memory_peak_GiB,note
+"1 competition era in the journal (24 Sep to the upload of entry 95, 1 Nov 07:36Z)",798,668.2,MISSING (systemd did not write it then),0,48.3,provenance/cost/cost-totals.tsv
+"2 after the deadline, before Tether (1 to 6 Nov)",182,99.6,MISSING (systemd did not write it then),0,32.5,provenance/cost/cost-totals.tsv
+3 Tether and paper experiments (7 Nov to 18 Nov 07:00 CET),520,189.5,286.2,520,35.3,provenance/cost/cost-totals.tsv
+"4 final freezes (rows 740 and 770b), kept apart",4,1.1,1.2,4,20.0,provenance/cost/cost-totals.tsv
+V freeze path breakdown (fit 254s + predict 212s + calibrate 51s + convert 8s = 525s),1_chain,0.15,0.1458,1,20.0,plans/cost-and-lineage-2026-11-18.md item 5
+Row 837 fresh-operator fold-fit reproduction (Vb_out_HCT116 -> BITWISE),1,0.06,0.0614,1,12.1,"provenance/reproduction-r837 (221s wall, BITWISE)"

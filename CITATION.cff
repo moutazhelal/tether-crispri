@@ -1,0 +1,40 @@
+# DRAFT CITATION TEMPLATE — AWAITING AUTHOR CONFIRMATION (PUB-D031 / Fork A6)
+cff-version: 1.2.0
+message: "DRAFT awaiting author confirmation (ORCIDs, licence, Zenodo DOI) before public release."
+title: "tether-crispri: Calibrated Shrinkage Pooling and Empirical Transfer Boundaries for Zero-Shot CRISPRi Perturbation Prediction"
+type: software
+version: "1.0.0rc1"
+# date-released: "2026-12-17"  # [SET AT PUBLIC v1.0.0 RELEASE]
+authors:
+  - family-names: "Helal"
+    given-names: "Moutaz"
+    email: "moutaz.helal@uni-wuerzburg.de"
+    affiliation: "Mildred Scheel Early Career Center (MSNZ), University Hospital Würzburg, Würzburg, Germany [CONFIRM]"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # [AUTHOR TO ADD ORCID]
+  - family-names: "Riedel"
+    given-names: "Angela"
+    affiliation: "Mildred Scheel Early Career Center (MSNZ), University Hospital Würzburg & Theodor Boveri Institute, University of Würzburg, Würzburg, Germany [CONFIRM]"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # [AUTHOR TO ADD ORCID]
+# license: MIT  # [AUTHOR TO CONFIRM: MIT vs Apache-2.0]
+repository-code: "https://github.com/moutazhelal/tether-crispri"
+# doi: "10.5281/zenodo.XXXXXXX"  # [MINT ON ZENODO AT RELEASE]
+keywords:
+  - CRISPRi
+  - Perturb-seq
+  - single-cell RNA-seq
+  - empirical Bayes
+  - shrinkage pooling
+  - zero-shot transfer
+identifiers:
+  - type: url
+    value: "https://osf.io/fum8c"
+    description: "OSF Pre-Registration PUB-E03-DEF (embargoed to 2027-12-31)"
+  - type: url
+    value: "https://osf.io/ysm5p"
+    description: "OSF Pre-Registration PUB-E03-FB (embargoed to 2027-12-31)"
+  - type: url
+    value: "https://osf.io/a5gsy"
+    description: "OSF Pre-Registration PUB-E03-V2 (embargoed to 2027-12-31)"
+  - type: url
+    value: "https://osf.io/7nf9v"
+    description: "OSF Pre-Registration PUB-E03-THP1 (embargoed to 2027-12-31)"

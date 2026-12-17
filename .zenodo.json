@@ -1,0 +1,33 @@
+{
+  "_status": "DRAFT — AWAITING AUTHOR CONFIRMATION (PUB-D031 / Fork A6). Remove _status and fill placeholders before minting Zenodo DOI.",
+  "title": "tether-crispri: Calibrated Shrinkage Pooling and Empirical Transfer Boundaries for Zero-Shot CRISPRi Perturbation Prediction",
+  "upload_type": "software",
+  "description": "Standalone reference implementation of calibrated shrinkage pooling (CPOOL) and its two pre-registered learned extensions (Tether-v1 / A3 and Tether-v2 / V) for source-covered zero-shot CRISPRi transcriptional response transfer, plus evaluation utilities (WMSE-pb, plain MSE, NMAE, Reach@90%) and standalone tests. Pre-registered protocols: osf.io/fum8c, osf.io/ysm5p, osf.io/a5gsy, osf.io/7nf9v.",
+  "creators": [
+    {
+      "name": "Helal, Moutaz",
+      "affiliation": "Mildred Scheel Early Career Center (MSNZ), University Hospital Würzburg, Würzburg, Germany [CONFIRM]",
+      "orcid": "0000-0000-0000-0000 [AUTHOR TO FILL]"
+    },
+    {
+      "name": "Riedel, Angela",
+      "affiliation": "Mildred Scheel Early Career Center (MSNZ) & Theodor Boveri Institute, University of Würzburg, Würzburg, Germany [CONFIRM]",
+      "orcid": "0000-0000-0000-0000 [AUTHOR TO FILL]"
+    }
+  ],
+  "license": "MIT [AUTHOR TO CONFIRM: MIT vs Apache-2.0]",
+  "access_right": "open",
+  "keywords": [
+    "CRISPRi",
+    "Perturb-seq",
+    "single-cell transcriptomics",
+    "empirical Bayes shrinkage",
+    "zero-shot perturbation prediction"
+  ],
+  "related_identifiers": [
+    { "identifier": "https://osf.io/fum8c", "relation": "isSupplementTo", "resource_type": "publication-preprint" },
+    { "identifier": "https://osf.io/ysm5p", "relation": "isSupplementTo", "resource_type": "publication-preprint" },
+    { "identifier": "https://osf.io/a5gsy", "relation": "isSupplementTo", "resource_type": "publication-preprint" },
+    { "identifier": "https://osf.io/7nf9v", "relation": "isSupplementTo", "resource_type": "publication-preprint" }
+  ]
+}

@@ -1,0 +1,9 @@
+method,category,uses_dest_controls,requires_dest_pert_pilot,learns_corrector,shrinks_noisy_genes,dev_strict_d_rel_vs_B1a,fb_d_rel_vs_B1a,reference_row
+B1a (plain source average),non_learned_baseline,mask_only,no,no,no,0.0,0.0,row738/e03fb
+CPOOL (calibrated shrunk pool),non_learned_tether_core,mask_only,no,no,yes_opt7,0.07342026449518395,0.1312889929433182,row741b/e03fb
+Tether-v1 (A3 / C0.nest),frozen_confirmatory_v1,basal_input,no,yes_legacy_loss,yes_opt7,0.07696275799885431,0.1277564626246134,row740/row741b/e03fb
+Tether-v2 (V / C0.wmse.nest+X),frozen_confirmatory_v2,basal_input,no,yes_wmse_pb_loss,yes_opt7_15src,0.09237259961958065,0.13894307286222288,row770b/row785/row826
+B2w (weighted source ridge),linear_comparator,basal_ridge_weights,no,linear_ridge,l2_source_weights,0.04757533597179291,-0.020482831406095248,row741b/e03fb
+PIE (published / frozen P),external_dl_comparator,control_cells,no,yes_pretrained,p_de_product,,-0.0520817164969351,row743/row761/e03fb
+CASTER zero-shot (Kawsar et al. 2026),literature_positioning_PUB_D200,control_profile,no_falls_below_ContextMean,yes_control_conditioned,not_tested_zero_shot_cpool,,,PUB-D200 (10.64898/2026.11.15.766815v1)
+CASTER pilot-adapted (Kawsar et al. 2026),literature_positioning_PUB_D200,control_plus_pilot_screen,yes_destination_pilot_knockdowns,yes_pilot_adapted,n_a,,,PUB-D200 (contrasts with zero-shot Tether)

@@ -1,0 +1,15 @@
+PROPOSED DATA LICENSE PLACEHOLDER — AWAITING AUTHOR DECISION (PUB-D031 / Fork A6)
+
+Intended scope (pending explicit author approval before public upload):
+  - Original public figure source-data CSV tables, leak-stripped public summary
+    registries (excluding DefContext*/DefPair* and unreleased D/E/F profiles),
+    and JSON verification manifests: Creative Commons Attribution 4.0
+    International (CC BY 4.0).
+  - Pre-trained weights/tables derived from non-commercial upstream sources
+    remain partitioned under LICENSE-WEIGHTS-CC-BY-NC-SA-4.0.txt pending KOLF
+    conflict #2 resolution.
+  - Raw third-party Perturb-seq screens and Arc Virtual Cell Challenge bundles
+    are NOT redistributed; obtain directly from original accessions.
+
+Do not upload publicly until the human authors replace this placeholder with
+the confirmed full CC BY 4.0 legal text under PUB-D031 / Fork A6.

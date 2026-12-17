@@ -1,0 +1,47 @@
+DRAFT LICENSE NOTICE — NOT YET AUTHOR-APPROVED (PENDING PUB-D031 / FORK A6)
+===========================================================================
+This file is a planning draft illustrating a possible split-license structure
+for future public release. No Zenodo deposit exists yet, no weights are bundled
+in this workspace, and final code/weight licences require explicit human-author
+decision under PUB-D031 and Fork A6.
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+Proposed Notice for Pre-Trained Checkpoints and X-Atlas/Orion Derived Source Tables
+
+Scope
+-----
+This notice applies ONLY to the separately archived academic Zenodo bundle containing:
+  1. Derived pseudobulk source tables built from X-Atlas/Orion
+     (`orion_HCT116_pseudobulk_v2.npz`, `orion_HEK293T_pseudobulk_v2.npz`,
+     built from Hugging Face `Xaira-Therapeutics/X-Atlas-Orion` revision
+     `53a5bc98d49247bcf967500292575c3d3602de31`);
+  2. Frozen corrector checkpoints trained on libraries that include X-Atlas/Orion
+     (`Vb_all.pt` for Tether-v1 and `wmse_on_all.pt` for Tether-v2).
+
+License Terms Summary
+---------------------
+Because X-Atlas/Orion is released under CC BY-NC-SA 4.0, these derived tables and
+trained checkpoints are made freely available to academic and non-commercial users
+under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+License (https://creativecommons.org/licenses/by-nc-sa/4.0/):
+
+  - Attribution (BY): Give appropriate credit to the Tether authors and to
+    Xaira Therapeutics (X-Atlas/Orion, doi:10.1101/2025.06.11.659105) and all
+    upstream public Perturb-seq studies cited in the manuscript.
+  - NonCommercial (NC): You may not use these derived tables or trained
+    checkpoints for commercial purposes.
+  - ShareAlike (SA): If you remix, transform, or build upon these derived tables
+    or trained checkpoints, you must distribute your contributions under the same
+    CC BY-NC-SA 4.0 license.
+
+Separation from Software Code and Open-License Tables
+-----------------------------------------------------
+  - All Python source code in `tether-crispri` would be licensed independently
+    under the code licence selected by the authors (`LICENSE`, pending PUB-D031 /
+    Fork A6) when paired with permissively licensed source tables (`--mode cpool-open`).
+  - Open-license source tables (`CC BY 4.0`, e.g., Replogle K562/RPE1, KOLF2.1J
+    public Figshare+ deposit, VIPerturb-seq K562) and figure source-data CSVs are
+    archived in a separate `CC BY 4.0` Zenodo deposit.
+  - Screens lacking explicit redistribution licenses (e.g., Nadig HepG2/Jurkat
+    GEO GSE264667, IGVF teloHAEC) are never bundled in Zenodo and are reproduced
+    locally via `scripts/fetch_nadig_and_build.py` and `scripts/build_telohaec_gw_source.py`.

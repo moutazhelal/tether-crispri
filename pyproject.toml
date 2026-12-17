@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tether-crispri"
+version = "1.0.0rc1"
+description = "Calibrated shrinkage pooling (CPOOL), bounded residual transfer (Tether-v1 / Tether-v2), and boundary diagnostics for zero-shot CRISPRi perturbation prediction."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Moutaz Helal", email = "moutaz.helal@uni-wuerzburg.de" },
+    { name = "Angela Riedel" },
+]
+keywords = [
+    "CRISPRi",
+    "Perturb-seq",
+    "single-cell",
+    "empirical-Bayes",
+    "shrinkage",
+    "bioinformatics",
+    "transfer-learning",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "h5py>=3.9",
+    "anndata>=0.10",
+    "torch>=2.1",
+]
+
+[project.optional-dependencies]
+plots = [
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+]
+dev = [
+    "pytest>=7.4",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/moutazhelal/tether-crispri"
+Repository = "https://github.com/moutazhelal/tether-crispri"
+Issues = "https://github.com/moutazhelal/tether-crispri/issues"
+
+[project.scripts]
+tether = "tether.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
