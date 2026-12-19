@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 260" width="1280" height="260" role="img" aria-label="tether-crispri banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172536"/>
+      <stop offset="55%" stop-color="#1E3A52"/>
+      <stop offset="100%" stop-color="#2B5C7A"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3E7C6B"/>
+      <stop offset="52%" stop-color="#5B9AA8"/>
+      <stop offset="100%" stop-color="#B5853E"/>
+    </linearGradient>
+    <linearGradient id="curveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5EA896" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#5EA896" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Editorial Card -->
+  <rect x="2" y="2" width="1276" height="256" rx="16" fill="url(#bgGrad)" stroke="#334E68" stroke-width="2"/>
+
+  <!-- Top Palette Accent Strip -->
+  <rect x="44" y="34" width="132" height="5" rx="2.5" fill="url(#accentBar)"/>
+
+  <!-- Left Wordmark & Subtitle -->
+  <text x="44" y="106" font-family="Liberation Sans, DejaVu Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#FFFFFF" letter-spacing="-0.8">tether-crispri</text>
+
+  <text x="46" y="146" font-family="Liberation Sans, DejaVu Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#E2E8F0">Calibrated Shrinkage Pooling (CPOOL) &amp; Transfer Boundaries</text>
+  <text x="46" y="174" font-family="Liberation Sans, DejaVu Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="400" fill="#CBD5E1">for Zero-Shot CRISPRi Perturbation Prediction</text>
+
+  <!-- Palette Pills (bottom left) -->
+  <g font-family="Liberation Sans, DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">
+    <rect x="46" y="198" width="112" height="28" rx="14" fill="#6A7885" fill-opacity="0.35" stroke="#94A3B8" stroke-width="1"/>
+    <circle cx="62" cy="212" r="4.5" fill="#CBD5E1"/>
+    <text x="74" y="216.5" fill="#F1F5F9">CPOOL</text>
+
+    <rect x="170" y="198" width="126" height="28" rx="14" fill="#3E7C6B" fill-opacity="0.35" stroke="#5EA896" stroke-width="1"/>
+    <circle cx="186" cy="212" r="4.5" fill="#6FC4AE"/>
+    <text x="198" y="216.5" fill="#F1F5F9">Tether-v1</text>
+
+    <rect x="308" y="198" width="126" height="28" rx="14" fill="#2B5C7A" fill-opacity="0.65" stroke="#7CB3D4" stroke-width="1"/>
+    <circle cx="324" cy="212" r="4.5" fill="#89C4E1"/>
+    <text x="336" y="216.5" fill="#F1F5F9">Tether-v2</text>
+
+    <rect x="446" y="198" width="174" height="28" rx="14" fill="#B5853E" fill-opacity="0.24" stroke="#D4A65E" stroke-width="1"/>
+    <circle cx="462" cy="212" r="4.5" fill="#E3B972"/>
+    <text x="474" y="216.5" fill="#FEF3C7">15 Public Screens</text>
+  </g>
+
+  <!-- Right Motif Panel: Authentic Stouffer-Z Shrinkage Weight Curve -->
+  <rect x="814" y="32" width="424" height="196" rx="12" fill="#101D2B" fill-opacity="0.58" stroke="#3B5B78" stroke-width="1.2"/>
+
+  <!-- Subtle Horizontal Grid -->
+  <line x1="845" y1="68"  x2="1215" y2="68"  stroke="#334E68" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <line x1="845" y1="137" x2="1215" y2="137" stroke="#334E68" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <line x1="845" y1="206" x2="1215" y2="206" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="845" y1="62"  x2="845"  y2="206" stroke="#64748B" stroke-width="1.2"/>
+
+  <!-- Secondary Reference Curve (kappa=3) -->
+  <polyline points="845.0,199.1 849.7,198.7 854.4,197.7 859.1,195.9 863.7,193.5 868.4,190.6 873.1,187.3 877.8,183.6 882.5,179.6 887.2,175.4 891.8,171.1 896.5,166.8 901.2,162.6 905.9,158.3 910.6,154.3 915.3,150.3 919.9,146.5 924.6,142.9 929.3,139.4 934.0,136.1 938.7,133.0 943.4,130.1 948.0,127.4 952.7,124.8 957.4,122.4 962.1,120.1 966.8,118.0 971.5,116.0 976.1,114.2 980.8,112.4 985.5,110.8 990.2,109.2 994.9,107.8 999.6,106.4 1004.2,105.1 1008.9,103.9 1013.6,102.8 1018.3,101.8 1023.0,100.8 1027.7,99.8 1032.3,98.9 1037.0,98.1 1041.7,97.3 1046.4,96.5 1051.1,95.8 1055.8,95.2 1060.4,94.5 1065.1,93.9 1069.8,93.4 1074.5,92.8 1079.2,92.3 1083.9,91.8 1088.5,91.3 1093.2,90.9 1097.9,90.5 1102.6,90.1 1107.3,89.7 1112.0,89.3 1116.6,89.0 1121.3,88.6 1126.0,88.3 1130.7,88.0 1135.4,87.7 1140.1,87.4 1144.7,87.2 1149.4,86.9 1154.1,86.7 1158.8,86.4 1163.5,86.2 1168.2,86.0 1172.8,85.8 1177.5,85.6 1182.2,85.4 1186.9,85.2 1191.6,85.0 1196.3,84.8 1200.9,84.7 1205.6,84.5 1210.3,84.4 1215.0,84.2" fill="none" stroke="#6A7885" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.75"/>
+
+  <!-- Primary Frozen Curve (kappa=12, w0=0.05) + Soft Fill -->
+  <polygon points="845.0,206.0 845.0,199.1 849.7,199.0 854.4,198.7 859.1,198.3 863.7,197.7 868.4,196.9 873.1,195.9 877.8,194.8 882.5,193.5 887.2,192.2 891.8,190.6 896.5,189.0 901.2,187.3 905.9,185.5 910.6,183.6 915.3,181.6 919.9,179.6 924.6,177.5 929.3,175.4 934.0,173.3 938.7,171.1 943.4,169.0 948.0,166.8 952.7,164.7 957.4,162.6 962.1,160.4 966.8,158.3 971.5,156.3 976.1,154.3 980.8,152.3 985.5,150.3 990.2,148.4 994.9,146.5 999.6,144.7 1004.2,142.9 1008.9,141.1 1013.6,139.4 1018.3,137.8 1023.0,136.1 1027.7,134.6 1032.3,133.0 1037.0,131.6 1041.7,130.1 1046.4,128.7 1051.1,127.4 1055.8,126.1 1060.4,124.8 1065.1,123.6 1069.8,122.4 1074.5,121.3 1079.2,120.1 1083.9,119.1 1088.5,118.0 1093.2,117.0 1097.9,116.0 1102.6,115.1 1107.3,114.2 1112.0,113.3 1116.6,112.4 1121.3,111.6 1126.0,110.8 1130.7,110.0 1135.4,109.2 1140.1,108.5 1144.7,107.8 1149.4,107.1 1154.1,106.4 1158.8,105.8 1163.5,105.1 1168.2,104.5 1172.8,103.9 1177.5,103.4 1182.2,102.8 1186.9,102.3 1191.6,101.8 1196.3,101.2 1200.9,100.8 1205.6,100.3 1210.3,99.8 1215.0,99.4 1215.0,206.0" fill="url(#curveFill)"/>
+  <polyline points="845.0,199.1 849.7,199.0 854.4,198.7 859.1,198.3 863.7,197.7 868.4,196.9 873.1,195.9 877.8,194.8 882.5,193.5 887.2,192.2 891.8,190.6 896.5,189.0 901.2,187.3 905.9,185.5 910.6,183.6 915.3,181.6 919.9,179.6 924.6,177.5 929.3,175.4 934.0,173.3 938.7,171.1 943.4,169.0 948.0,166.8 952.7,164.7 957.4,162.6 962.1,160.4 966.8,158.3 971.5,156.3 976.1,154.3 980.8,152.3 985.5,150.3 990.2,148.4 994.9,146.5 999.6,144.7 1004.2,142.9 1008.9,141.1 1013.6,139.4 1018.3,137.8 1023.0,136.1 1027.7,134.6 1032.3,133.0 1037.0,131.6 1041.7,130.1 1046.4,128.7 1051.1,127.4 1055.8,126.1 1060.4,124.8 1065.1,123.6 1069.8,122.4 1074.5,121.3 1079.2,120.1 1083.9,119.1 1088.5,118.0 1093.2,117.0 1097.9,116.0 1102.6,115.1 1107.3,114.2 1112.0,113.3 1116.6,112.4 1121.3,111.6 1126.0,110.8 1130.7,110.0 1135.4,109.2 1140.1,108.5 1144.7,107.8 1149.4,107.1 1154.1,106.4 1158.8,105.8 1163.5,105.1 1168.2,104.5 1172.8,103.9 1177.5,103.4 1182.2,102.8 1186.9,102.3 1191.6,101.8 1196.3,101.2 1200.9,100.8 1205.6,100.3 1210.3,99.8 1215.0,99.4" fill="none" stroke="#6FC4AE" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sample Points along Shrinkage Curve -->
+  <circle cx="874.6" cy="195.6" r="3.2" fill="#94A3B8" stroke="#172536" stroke-width="1.4"/>
+    <circle cx="904.2" cy="186.1" r="3.2" fill="#94A3B8" stroke="#172536" stroke-width="1.4"/>
+    <circle cx="933.8" cy="173.4" r="3.2" fill="#94A3B8" stroke="#172536" stroke-width="1.4"/>
+    <circle cx="968.3" cy="157.7" r="3.2" fill="#94A3B8" stroke="#172536" stroke-width="1.4"/>
+    <circle cx="1002.9" cy="143.4" r="4.2" fill="#7BB3A3" stroke="#172536" stroke-width="1.4"/>
+    <circle cx="1047.3" cy="128.5" r="4.2" fill="#7BB3A3" stroke="#172536" stroke-width="1.4"/>
+    <circle cx="1091.7" cy="117.3" r="4.2" fill="#7BB3A3" stroke="#172536" stroke-width="1.4"/>
+    <circle cx="1150.9" cy="106.9" r="4.2" fill="#7BB3A3" stroke="#172536" stroke-width="1.4"/>
+    <circle cx="1190.3" cy="101.9" r="4.2" fill="#7BB3A3" stroke="#172536" stroke-width="1.4"/>
+
+  <!-- Right Motif Labels -->
+  <text x="845" y="52" font-family="Liberation Sans, DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#CBD5E1">Stouffer-Z Evidence Shrinkage  w(z)</text>
+  <text x="1215" y="52" text-anchor="end" font-family="Liberation Sans, DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#E3B972">κ = 12.0, w₀ = 0.05</text>
+  <text x="1215" y="222" text-anchor="end" font-family="Liberation Sans, DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">Cross-study consistency |z|</text>
+  <text x="845" y="222" font-family="Liberation Sans, DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">Noise damped</text>
+  <text x="1030" y="222" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#6FC4AE">RMS preserved</text>
+</svg>

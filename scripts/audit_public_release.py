@@ -24,6 +24,11 @@ IMMUTABLE_HASHED_ALLOW = {
     Path("data/thp1_step6_results/appendix_a_item4_spine.json"),
     Path("data/thp1_step6_results/appendix_a_item5_diagnostics.json"),
 }
+VISUAL_ASSETS_ALLOW = {
+    Path("docs/assets/banner.svg"),
+    Path("docs/assets/figure1_overview.png"),
+    Path("docs/assets/figure3_thp1_preview.png"),
+}
 SKIP_DIR_PARTS = {".git", "__pycache__", ".pytest_cache", "build", "dist"}
 
 FORBIDDEN_PATTERNS = [
@@ -110,6 +115,8 @@ def main() -> int:
         scanned += 1
         if p.suffix.lower() in FORBIDDEN_EXTS:
             violations.append(f"[FORBIDDEN EXT] {rel}")
+            continue
+        if rel in VISUAL_ASSETS_ALLOW and p.suffix.lower() == ".png":
             continue
         try:
             text = p.read_text(encoding="utf-8")

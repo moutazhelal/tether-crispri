@@ -1,15 +1,15 @@
 <div align="center">
 
-# `tether-crispri`
+<img src="docs/assets/banner.svg" alt="tether-crispri: Calibrated Shrinkage Pooling and Transfer Boundaries for Zero-Shot CRISPRi Perturbation Prediction" width="100%">
 
-**Calibrated Shrinkage Pooling (`CPOOL`) and Bounded Residual Transfer (`Tether-v1` / `Tether-v2`) for Zero-Shot CRISPRi Perturbation Prediction**
+<br><br>
 
-[![CI](https://github.com/moutazhelal/tether-crispri/actions/workflows/ci.yml/badge.svg)](https://github.com/moutazhelal/tether-crispri/actions/workflows/ci.yml)
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/version-1.0.0rc1-blue)
-![Status](https://img.shields.io/badge/status-pre--release%20%28bioRxiv%20v1%20pending%29-orange)
-[![Code License: MIT](https://img.shields.io/badge/code%20license-MIT-green.svg)](LICENSE)
-[![Data License: CC BY 4.0](https://img.shields.io/badge/data%20license-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA-CC-BY-4.0.txt)
+[![CI](https://img.shields.io/github/actions/workflow/status/moutazhelal/tether-crispri/ci.yml?style=flat-square&label=CI&color=3E7C6B)](https://github.com/moutazhelal/tether-crispri/actions/workflows/ci.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-2B5C7A?style=flat-square&logo=python&logoColor=white)
+![Version](https://img.shields.io/badge/version-1.0.0rc1-6A7885?style=flat-square)
+![Status](https://img.shields.io/badge/status-bioRxiv%20v1%20pre--release-B5853E?style=flat-square)
+[![Code License: MIT](https://img.shields.io/badge/code-MIT-3E7C6B?style=flat-square)](LICENSE)
+[![Data License: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-6A7885?style=flat-square)](LICENSE-DATA-CC-BY-4.0.txt)
 
 [Overview](#overview) · [Scope](#scientific-scope) · [Results](#headline-empirical-summary) · [Quickstart](#quickstart) · [CLI Usage](#cli-usage) · [Layout](#repository-layout) · [Glossary & OSF Concordance](#glossary--osf-protocol-concordance) · [AI Disclosure](#ai-assistance-disclosure) · [Citation](#citation)
 
@@ -30,16 +30,12 @@
 
 We combined statistical shrinkage with response calibration in a non-neural method we call **calibrated shrinkage pooling (`CPOOL`)**, which down-weights genes with inconsistent responses across studies while preserving overall response strength. To test whether learning adds value, we extended `CPOOL` with a small bounded neural network (**`Tether`**). We evaluate two versions, **`Tether-v1`** and **`Tether-v2`**, built on the same three-layer pointwise multilayer perceptron (MLP) architecture (`11 -> 64 -> 64 -> 2`, `5,058` parameters) with separate networks trained on the **12 core reference screens** (`HCT116`, `HEK293T`, `K562`, `hTERT-RPE1`, `HepG2`, `Jurkat`, `KOLF2.1J`, `H1`, `H1R`, and three primary human `CD4+` T-cell states). `Tether-v1` optimizes cosine and magnitude loss (including the knocked-down gene) and pools the 12 core screens; `Tether-v2` optimizes response-weighted pseudobulk mean squared error (`WMSE-pb`, excluding the knocked-down gene) and expands only the pooling and shrinkage library to **15 screens** by adding **3 additional public screens** (`VIPerturb K562`, `DLD-1`, and `teloHAEC`). See [DATA_ACCESSIONS.md](DATA_ACCESSIONS.md) for every dataset, DOI, accession, and upstream licence.
 
-```mermaid
-flowchart LR
-    S["15 reference screens (12 core + 3 additional)"] --> G["5-CPM union gate & Stouffer-Z shrinkage"]
-    D["Target unperturbed controls"] --> M["Optional 3-layer MLP (5,058 params, 12 core)"]
-    G --> P["CPOOL / CPOOL-15 (no neural weights)"]
-    G --> M
-    M --> T["Tether-v1 (12 pool) / Tether-v2 (15 pool)"]
-    P --> O["Pseudobulk log2FC & diagnostics"]
-    T --> O
-```
+<p align="center">
+  <img src="docs/assets/figure1_overview.png" alt="Study design, 15-screen CRISPRi library, CPOOL calibrated shrinkage pooling, and Tether-v1/v2 architecture (Paper Figure 1)" width="98%">
+</p>
+<p align="center">
+  <em><strong>Figure 1 (preprint overview).</strong> Zero-shot CRISPRi transfer task, 15-screen reference library and grouped leave-study-out folds, calibrated shrinkage pooling (<code>CPOOL</code>) and bounded residual MLP extensions (<code>Tether-v1</code> / <code>Tether-v2</code>), and independent blind cohort evaluations.</em>
+</p>
 
 | CLI `--mode` | Paper Name | Role | Reference Pool | Trained Weights Required? | Description |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -121,6 +117,18 @@ python3 figures/plot_thp1_figure.py
 # Run the automated confidentiality, leak, path, and hygiene audit
 python3 scripts/audit_public_release.py
 ```
+
+<details>
+<summary>Preview reproduced Figure 3 generated offline by <code>python3 figures/plot_thp1_figure.py</code></summary>
+
+<p align="center">
+  <img src="docs/assets/figure3_thp1_preview.png" alt="Blind 10x CRISPRi evaluation on stimulated THP-1 macrophages (Figure 3)" width="96%">
+</p>
+<p align="center">
+  <em>Generated directly from the 4 SHA-256-pinned JSON files in <code>data/thp1_step6_results/</code> on CPU in ~2 s.</em>
+</p>
+
+</details>
 
 ---
 
@@ -207,6 +215,8 @@ tether-crispri/
 ├── tests/                      # Standalone unit, guard, and diagnostics tests
 ├── examples/
 │   └── run_toy_benchmark.py    # Fast CPU demo exercising MeanPool, CPOOL, Tether-v1, scoring, and diagnostics
+├── docs/
+│   └── assets/                 # Palette-matched README banner (SVG), Paper Fig. 1 overview, and Fig. 3 preview
 ├── figures/
 │   └── plot_thp1_figure.py     # SHA-256-verified standalone generator for the blind THP-1 3-panel figure (Fig. 3)
 ├── data/
