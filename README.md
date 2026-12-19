@@ -266,7 +266,7 @@ To keep code and documentation readable while preserving exact traceability to t
 
 ## AI-Assistance Disclosure
 
-AI coding and editing assistants (Anthropic Claude, Google Gemini, and OpenAI) were used for coding, unit testing, documentation, literature search, and verification for this repository and its accompanying bioRxiv preprint; the human authors (Moutaz Helal and Angela Riedel) reviewed all code and outputs and take full scientific responsibility.
+The authors (Moutaz Helal and Angela Riedel) defined the research scope, scientific direction, and core framing of the study and made all methodological and interpretive decisions; AI assistants (Anthropic Claude, Google Gemini, and OpenAI) supported coding, unit testing, documentation, literature search, and verification, and the authors reviewed all code and outputs and take full scientific responsibility.
 
 ---
 
