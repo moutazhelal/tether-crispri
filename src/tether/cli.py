@@ -350,7 +350,7 @@ def main(argv: list[str] | None = None) -> int:
     p_fit.add_argument("--sd-floor", type=float, default=DEFAULT_SD_FLOOR)
     p_fit.add_argument("--out", type=Path, required=True, help="Output checkpoint path")
 
-    p_pred = sub.add_parser("predict", help="Predict destination CRISPRi log2FC responses")
+    p_pred = sub.add_parser("predict", help="Predict CRISPRi log2FC responses for an unperturbed cell type")
     p_pred.add_argument("--mode", choices=("cpool", "cpool-open", "v1", "v2"), default="cpool")
     p_pred.add_argument("--sources", type=Path, required=True, help="JSON source manifest")
     p_pred.add_argument(
@@ -364,7 +364,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Explicitly allow single-pool mode='v2' without a base/extended split (non-V ablation only)",
     )
-    p_pred.add_argument("--controls", type=Path, required=True, help="Destination control archive (basal, genes[, gate])")
+    p_pred.add_argument("--controls", type=Path, required=True, help="Unperturbed target-cell control archive (basal, genes[, gate])")
     p_pred.add_argument(
         "--gate",
         type=Path,
@@ -374,7 +374,7 @@ def main(argv: list[str] | None = None) -> int:
     p_pred.add_argument(
         "--allow-dest-basal-gate",
         action="store_true",
-        help="Explicitly allow single-context dest_basal > 5 CPM fallback when no union gate is given",
+        help="Explicitly allow single-context control CPM > 5 mask when no union gate is given",
     )
     p_pred.add_argument("--targets", type=Path, required=True, help="Text file with one target symbol per line")
     p_pred.add_argument("--checkpoint", type=Path, default=None, help="Corrector checkpoint path (required for --mode v1 or v2)")
@@ -404,7 +404,7 @@ def main(argv: list[str] | None = None) -> int:
     p_pred.add_argument("--sd-floor", type=float, default=DEFAULT_SD_FLOOR)
     p_pred.add_argument("--out", type=Path, required=True, help="Output archive path")
 
-    p_pil = sub.add_parser("calibrate-pilot", help="Closed-form 10-20-target destination pilot calibration")
+    p_pil = sub.add_parser("calibrate-pilot", help="Closed-form 10-20-target target cell type pilot calibration")
     p_pil.add_argument("--pilot-truth", type=Path, required=True, help="Pilot truth archive (y, G)")
     p_pil.add_argument("--basis", type=Path, required=True, help="Pilot basis archive (shared, option_rows[, b1a])")
     p_pil.add_argument("--ref-opt", type=int, default=7)

@@ -368,7 +368,7 @@ def robust_sd(
     """Per-gene robust SD (1.4826 * MAD) across perturbations (s1_delta_transfer.py:523-541).
 
     Default (`exact_frozen=True`): matches the frozen operator with no lower floor, emitting a
-    `RuntimeWarning` when any measured gene has `0 < sd < sd_floor` without modifying `sd` (PUB-D265).
+    `RuntimeWarning` when any measured gene has `0 < sd < sd_floor` without modifying `sd` (preserving frozen parity).
     Opt-in (`exact_frozen=False`): warns and floors measured genes with `sd < sd_floor` to `sd_floor`.
     """
     n = delta.shape[0]
@@ -469,7 +469,7 @@ def shared_part(sources: Sequence[SourceTable], target: str) -> np.ndarray:
 
 
 def b1a_pool(sources: Sequence[SourceTable], target: str) -> np.ndarray:
-    """Equal-weight raw source mean B1a for `target` (stage_a.py:446)."""
+    """Equal-weight raw source mean MeanPool for `target` (stage_a.py:446)."""
     have = [s for s in sources if target in s.idx]
     if not have:
         raise KeyError(f"target {target!r} is absent from all provided sources")
@@ -566,7 +566,7 @@ def gene_mask(
     g_cpm: float = G_CPM,
     own_alias: Mapping[str, str] | None = None,
 ) -> np.ndarray:
-    """Evaluation gene mask G(c, t): destination measured & basal >= 5 CPM & >= 1 source & own gene excluded."""
+    """Evaluation gene mask G(c, t): target cell type measured & control CPM >= 5 & >= 1 reference screen & knocked-down gene excluded."""
     have = [s for s in sources if target in s.idx]
     union = np.zeros_like(dest_avail, dtype=bool)
     for s in have:

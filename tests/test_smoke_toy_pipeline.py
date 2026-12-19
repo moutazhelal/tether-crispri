@@ -4,7 +4,7 @@ Exercises:
   stage_a -> fit (5,058-param 11->64->64->2 bounded MLP, WMSE-pb + exclude-own)
   -> calibrate (nested out-of-study)
   -> predict (cpool, cpool-open & v2)
-  -> calibrate-pilot (Row 818 pilot-only, unconstrained & R6 plain-MSE guarded + non-pilot invariance)
+  -> calibrate-pilot (pilot-only, unconstrained & plain-MSE guarded + non-pilot invariance)
   -> score (WMSE-pb, plain MSE, NMAE, Direction REACH@90%, split-half DRF)
   -> sd-floor warning guard (exact_frozen=False vs exact_frozen=True)
   -> CLI (`tether smoke-test`, `tether predict`, `tether calibrate-pilot`, `tether score`)
@@ -123,8 +123,8 @@ def test_end_to_end_synthetic_smoke_under_15s_cpu() -> None:
         assert 0.5 < sc["direction_reach_90"] <= 1.0
 
 
-def test_row818_pilot_calibration_non_pilot_invariance() -> None:
-    """Verify Row 818 pilot calibration depends strictly on pilot rows (identical under NaN/offset non-pilot)."""
+def test_pilot_calibration_non_pilot_invariance() -> None:
+    """Verify pilot calibration depends strictly on pilot rows (identical under NaN/offset non-pilot)."""
     bench = make_synthetic_benchmark(n_studies=4, n_targets=16, n_genes=120, seed=20261206)
     dest = bench["sources"][0]
     train_srcs = bench["sources"][1:]

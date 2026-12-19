@@ -1,5 +1,0 @@
-stage,study,arm,metric,point,ci_lo,ci_hi,verdict
-PUB_E06_competition_DE_and_Edist_gain,H1,(R4-R3)_under_P3_minus_P1,preselected_composite_interaction_95ci,0.08406351554277311,0.06929562844245866,0.10022155768707476,large_gain=True
-PUB_E06_competition_DE_and_Edist_gain,Orion,(R4-R3)_under_P3_minus_P1,preselected_composite_interaction_95ci,-0.001969124341904327,-0.010462634635886432,0.00445184902180703,large_gain=False
-PUB_E10_marginal_gene_distribution_audit,H1,R3_vs_shifted_controls_R1h_or_R1,D1_dtilde_mmd_gap_units_97p5ci,-4.088065880174011,-5.674143303925155,-2.9911498602106446,C05=not supported
-PUB_E10_marginal_gene_distribution_audit,Orion,R3_vs_shifted_controls_R1h_or_R1,D1_dtilde_mmd_gap_units_97p5ci,-12.789576276469385,-16.817262928751184,-10.124654077436539,C05=not supported

@@ -1,0 +1,17 @@
+calibration_scope,contrast,study,estimate,lo,hi,holm_p
+restricted,PIE - Tether-matched,equal_study_mean,-0.018992,-0.061255,0.024164,0.403798
+restricted,PIE - Tether-matched,H1,-0.408563,-0.496728,-0.332268,
+restricted,PIE - Tether-matched,Orion,0.123911,0.095491,0.151788,
+restricted,PIE - Tether-matched,Replogle,0.227676,0.142201,0.329146,
+restricted,TxPert - Tether-matched,equal_study_mean,-0.164100,-0.231972,-0.098069,0.001999
+restricted,TxPert - Tether-matched,H1,-0.771190,-0.941720,-0.615815,
+restricted,TxPert - Tether-matched,Orion,0.126429,0.079614,0.168372,
+restricted,TxPert - Tether-matched,Replogle,0.152460,0.042132,0.270641,
+multi_study,PIE - Tether-matched,equal_study_mean,-0.159206,-0.191818,-0.129352,0.001999
+multi_study,PIE - Tether-matched,H1,-0.408563,-0.496728,-0.332268,
+multi_study,PIE - Tether-matched,Orion,0.048530,0.020833,0.070438,
+multi_study,PIE - Tether-matched,Replogle,-0.117584,-0.149857,-0.093681,
+multi_study,TxPert - Tether-matched,equal_study_mean,-0.310084,-0.369760,-0.255577,0.001999
+multi_study,TxPert - Tether-matched,H1,-0.771190,-0.941720,-0.615815,
+multi_study,TxPert - Tether-matched,Orion,0.043098,-0.002757,0.079583,
+multi_study,TxPert - Tether-matched,Replogle,-0.202161,-0.266668,-0.146472,

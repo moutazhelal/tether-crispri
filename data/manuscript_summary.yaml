@@ -1,0 +1,126 @@
+# Curated summary of headline numbers reported in the bioRxiv v1 preprint:
+# Helal, M. & Riedel, A. "Calibrated Shrinkage Pooling and Transfer Boundaries
+# for Zero-Shot CRISPRi Perturbation Prediction" (2026).
+#
+# Sign convention: relative loss reduction d_rel = 1 - L_model / L_comparator (%).
+# Positive values indicate lower error than the comparator.
+# No unreleased Arc VCC 2026 final-context (D, E, F) identities, profiles, or
+# outcomes appear in this file.
+
+schema_version: "1.0"
+license: "CC BY 4.0"
+reference_screens:
+  core: 12
+  additional: 3
+  total: 15
+
+cross_validation_6_families:
+  note: "Grouped leave-study-out cross-validation (5 studies, 6 cell families; inspected during development)."
+  vs_MeanPool_wmse_pb_pct:
+    CPOOL: 7.3
+    Tether_v1: 7.7
+    Tether_v2: 9.2
+    Tether_v2_ci95: [8.6, 9.9]
+    Ridge: 4.8
+    NoChange: -6.7
+  vs_MeanPool_plain_mse_pct:
+    CPOOL: 27.5
+    Tether_v1: 26.9
+    Ridge: -43.9
+    NoChange: 30.8
+  split_half_drf_wmse_pb:
+    H1_full_depth: 0.97
+    H1_16_cells_per_half: 0.09
+    H1_16_cells_ci95: [0.03, 0.16]
+    KOLF2_1J: -0.127
+    HCT116: -0.211
+  matched_12screen_retraining_delta_r:
+    restricted_calibration:
+      PIE_minus_Tether_matched_wmse_pb: -0.019
+      PIE_holm_p: 0.4038
+      PIE_plain_mse: 0.155
+      TxPert_minus_Tether_matched_wmse_pb: -0.164
+      TxPert_holm_p: 0.0020
+      TxPert_plain_mse: 0.006
+    multi_study_calibration:
+      PIE_minus_Tether_matched_wmse_pb: -0.159
+      PIE_holm_p: 0.0020
+      PIE_plain_mse: -0.007
+      TxPert_minus_Tether_matched_wmse_pb: -0.310
+      TxPert_holm_p: 0.0020
+      TxPert_plain_mse: -0.151
+
+blind_hcasmc:
+  osf_url: "https://osf.io/ysm5p"
+  assay: "Parse split-pool CRISPRi"
+  n_targets: 971
+  pre_registered_primary_Tether_v1_wmse_pb_pct:
+    vs_MeanPool: {d_rel: 12.8, ci95: [10.8, 15.2], outcome: "Supported", plain_mse_additional: 34.9}
+    vs_Ridge: {d_rel: 14.5, ci95: [12.7, 16.2], outcome: "Supported"}
+    vs_PIE: {d_rel: 17.1, ci95: [15.9, 18.3], outcome: "Supported"}
+  additional_comparisons_vs_MeanPool_wmse_pb_pct:
+    CPOOL: 13.1
+    Tether_v2: 13.9
+    Tether_v2_no_teloHAEC: 13.7
+    CPOOL_15_joint_6family: {d_rel: 13.82, ci95: [11.78, 16.26]}
+    Tether_v1_vs_CPOOL: {d_rel: -0.41, ci95: [-0.47, -0.34]}
+    Tether_v2_vs_CPOOL_15_joint: {d_rel: 0.09, ci95: [-0.41, 0.45]}
+    Tether_v2_vs_CPOOL_15_anchored: {d_rel: -0.88, ci95: [-1.22, -0.60]}
+  diagnostics:
+    split_half_drf_wmse_pb: -0.254
+    split_half_drf_plain_mse: -0.919
+    ngc_exact_half_depth_pct: 28.7
+    ngc_full_depth_approx_pct: 19.1
+    retrospective_multiplier_Tether_v1_wmse_pb: 0.43
+    retrospective_multiplier_Tether_v1_plain_mse: 0.065
+    de_auprc_CPOOL_15: 0.0705
+    de_auprc_Tether_v2: 0.0699
+    de_auprc_MeanPool: 0.0492
+
+blind_thp1_lps:
+  osf_url: "https://osf.io/7nf9v"
+  assay: "10x Genomics 3' conventional CRISPRi (PMA + 3 h LPS)"
+  n_targets: 563
+  median_scored_genes: 9845
+  median_n_eff: 2799.1
+  dual_scorer_max_abs_diff: 0.0
+  pre_registered_primary_families:
+    CPOOL:
+      vs_MeanPool: {d_rel: 3.47, ci95: [2.75, 4.41], bonf_lo: 2.64, plain_mse_secondary: 12.08, outcome: "Supported"}
+      vs_NoChange: {d_rel: 2.12, ci95: [1.69, 2.65], outcome: "Supported"}
+      vs_PanelMean: {d_rel: 0.16, ci95: [-0.26, 0.70], outcome: "Inconclusive"}
+    Tether_v1:
+      vs_MeanPool: {d_rel: 3.33, ci95: [2.60, 4.27], bonf_lo: 2.49, plain_mse_secondary: 11.36, outcome: "Supported"}
+      vs_NoChange: {d_rel: 1.97, ci95: [1.51, 2.54], outcome: "Supported"}
+      vs_PanelMean: {d_rel: 0.01, ci95: [-0.44, 0.59], outcome: "Inconclusive"}
+    Tether_v2:
+      vs_MeanPool: {d_rel: 4.27, ci95: [3.56, 5.20], bonf_lo: 3.45, plain_mse_secondary: 12.71, outcome: "Supported"}
+      vs_NoChange: {d_rel: 2.93, ci95: [2.47, 3.52], outcome: "Supported"}
+      vs_PanelMean: {d_rel: 0.99, ci95: [0.53, 1.58], outcome: "Supported"}
+      vs_Ridge: {d_rel: -3.81, ci95: [-4.55, -3.03], plain_mse_secondary: 18.88, plain_mse_ci95: [17.60, 20.19], outcome: "Refuted"}
+      vs_Tether_v1: {d_rel: 0.98, ci95: [0.90, 1.07], plain_mse_secondary: 1.52, margin: 0.0, outcome: "Supported"}
+  pre_registered_secondary_diagnostics:
+    split_half_drf_wmse_pb_vs_PanelMean: -0.376
+    split_half_drf_plain_mse_vs_PanelMean: -1.012
+    conformal_exchangeability_ceiling_pct: 83.3
+    conformal_coverage_wmse_pb_pct: {Tether_v1: 74.6, Tether_v2: 74.1}
+    conformal_coverage_plain_mse_pct: {Tether_v1: 28.8, Tether_v2: 32.5}
+    de_sign_accuracy_pct: {MeanPool: 52.4, Tether_v1: 40.7, CPOOL_15: 40.0, Tether_v2: 34.8, Ridge: 24.7}
+    de_auprc: {MeanPool: 0.0290, CPOOL_15: 0.0410, Tether_v2: 0.0358}
+    Tether_v2_vs_CPOOL_15_wmse_pb_pct: 0.56
+    Tether_v2_vs_control_blind_wmse_pb_pct: 0.008
+
+transfer_boundaries_and_compute:
+  target_identity_permutation_cv_pp: 13.7
+  passive_control_max_abs_shift_pp: 0.22
+  paired_state_contrast_ratios:
+    astrocytes: {Tether_v1: 0.0013, Tether_v2: 0.0036}
+    WTC11: {Tether_v1: 0.0007, Tether_v2: 0.0024}
+  retrospective_multiplier_cv_Tether_v2_range: [0.53, 2.02]
+  residual_p90_spread_with_hcasmc: 3.28
+  simulated_20target_pilot_recovery_wmse_pb_pp: 3.35
+  synthetic_counts_h1_mmd_gap_units: {predicted_mean: -4.088, true_mean: -3.120}
+  standalone_Tether_v2_fit_seconds: 525.4
+  fresh_HCT116_fold_seconds: 221.4
+  fresh_HCT116_fold_peak_gib: 12.1
+  fresh_HCT116_bitwise_max_abs_diff: 0.0

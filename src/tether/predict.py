@@ -34,7 +34,7 @@ from .pool import (
 )
 from .score import score_predictions, split_half_drf, wmse_pb_loss, wmse_pb_weights
 
-# Frozen all-family calibration defaults (opt, a) at full registry precision from row 740 (CPOOL / A3) and row 770b (V).
+# Frozen 6-family calibration defaults (opt, a) for CPOOL, Tether-v1, and Tether-v2.
 MODE_DEFAULT_CALIBRATION: dict[str, tuple[int, float]] = {
     "cpool": (7, 1.2377311505521127),
     "cpool-open": (7, 1.2377311505521127),
@@ -185,7 +185,7 @@ def predict_context(
     sd_floor: float = DEFAULT_SD_FLOOR,
     allow_single_pool: bool = False,
 ) -> PredictionResult:
-    """Predict pseudobulk log2FC responses for an unperturbed destination context.
+    """Predict pseudobulk log2FC responses for an unperturbed target cell type.
 
     Supported modes:
       - `cpool`: calibrated Stouffer-z^2 shrunk empirical-Bayes pool over all provided sources.
@@ -346,12 +346,12 @@ def run_synthetic_smoke(
     sources: list[SourceTable] = bench["sources"]
     gpos = {g: i for i, g in enumerate(genes)}
 
-    # Hold out STUDY_1 as unperturbed destination; use STUDY_2..4 as training/source pool.
+    # Hold out STUDY_1 as unperturbed target cell type; use STUDY_2..4 as reference pool.
     dest = sources[0]
     train_srcs = sources[1:]
     train_libs = [build_library_table(s, gate=gate, shrink=True, exact_frozen=True) for s in train_srcs]
 
-    # Step 1 (Stage A): evaluation masks & split-half DRF on held-out destination
+    # Step 1: evaluation masks & split-half DRF on held-out target cell type
     Gm_dest = np.stack([gene_mask(dest.avail, dest.basal_cpm, train_srcs, t, gpos) for t in targets])
     half_a, half_b = bench["halves"][dest.name]
     drf_report = split_half_drf(half_a, half_b, Gm_dest)
@@ -373,7 +373,7 @@ def run_synthetic_smoke(
         device="cpu",
     )
 
-    # Step 3 (Calibrate): nested out-of-study matched (1 / L_B1a) (opt, a) over training studies
+    # Step 3 (Calibrate): nested out-of-study matched (1 / L_MeanPool) (opt, a) over training studies
     study_abc: dict[str, np.ndarray] = {}
     study_b1a: dict[str, float] = {}
     for s_src in train_srcs:
@@ -393,7 +393,7 @@ def run_synthetic_smoke(
     _nested_cal = fit_nested_calibration(study_abc, b1a_family_loss=study_b1a, objective="matched")
     global_cal = fit_global_calibration(study_abc, b1a_family_loss=study_b1a, objective="matched")
 
-    # Step 4 (Predict): cpool, cpool-open, and v2 on held-out destination
+    # Step 4 (Predict): cpool, cpool-open, and v2 on held-out target cell type
     b1a_pred = np.stack([b1a_pool(train_srcs, t) for t in targets])
     pred_cpool = predict_context(
         train_srcs, train_libs, dest.basal_cpm, targets, genes, gate,
@@ -408,7 +408,7 @@ def run_synthetic_smoke(
         mode="v2", corrector=corrector, opt=global_cal.opt, a=global_cal.a, exact_frozen=True, allow_single_pool=True,
     )
 
-    # Step 5 (Row 818 Pilot Calibration on 10 measured pilot targets, scored on remaining 6)
+    # Step 5 (Pilot calibration on 10 measured pilot targets, scored on remaining 6)
     Y_dest = dest.delta_raw.astype(np.float64)
     sh_d, opt_rows_d, b1a_d, _ = build_option_basis(
         train_srcs, train_libs, dest.basal_cpm, targets, gate, mode="v2", corrector=corrector, allow_single_pool=True
@@ -427,7 +427,7 @@ def run_synthetic_smoke(
     )
     pilot_pred_eval = pilot_cal.b * sh_d[eval_idx] + pilot_cal.a * opt_rows_d[eval_idx, pilot_cal.opt]
 
-    # Step 6 (Score): full metrics on destination
+    # Step 6 (Score): full metrics on target cell type
     scores = {
         "cpool": score_predictions(pred_cpool.pred, Y_dest, Gm_dest, baseline_preds=b1a_pred),
         "cpool_open": score_predictions(pred_open.pred, Y_dest, Gm_dest, baseline_preds=b1a_pred),

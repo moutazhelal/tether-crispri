@@ -271,7 +271,7 @@ class CorrectorBundle:
             if resolved_blind_lb is None:
                 raise ValueError(
                     f"{path}: blind_dest=True checkpoint has no stored dest_blind_lb; "
-                    "refusing to run silently with live destination controls (supply dest_blind_lb explicitly)."
+                    "refusing to run silently with live target-cell controls (supply dest_blind_lb explicitly)."
                 )
 
         h = int(ck.get("h", 64))

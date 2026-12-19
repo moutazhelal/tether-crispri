@@ -50,7 +50,7 @@ from tether.predict import build_option_basis
 
 
 def main() -> None:
-    """Compare B1a (equal-weight mean), CPOOL (calibrated shrinkage pooling), and
+    """Compare MeanPool (equal-weight mean), CPOOL (calibrated shrinkage pooling), and
     Tether-v1 (CPOOL + cosine-loss bounded MLP residual) on one unseen synthetic study
     using response-weighted pseudobulk MSE (WMSE-pb) and plain MSE.
     """
@@ -137,8 +137,8 @@ def main() -> None:
     model = fit(libs)
 
     def predict(dest: SourceTable, rows: list[str]) -> dict[str, np.ndarray]:
-        """Predict all three arms using only destination control information."""
-        outputs = {'B1a': np.stack([b1a_pool(train, t) for t in rows])}
+        """Predict all three arms using only target cell type control information."""
+        outputs = {'MeanPool': np.stack([b1a_pool(train, t) for t in rows])}
         for name, mode in modes.items():
             cal = params[name]
             outputs[name] = predict_context(
@@ -158,7 +158,7 @@ def main() -> None:
 
     # Draw one target per unused calibration study, shared by all arms.
     # With five calibration studies the fourth order statistic gives rank 4/6.
-    cal_scores: dict[str, list[float]] = {name: [] for name in ['B1a', *modes]}
+    cal_scores: dict[str, list[float]] = {name: [] for name in ['MeanPool', *modes]}
     for study in calibration:
         i = int(rng.integers(len(targets)))
         valid = masks(study, train)[i]
@@ -176,18 +176,18 @@ def main() -> None:
         name: score_predictions(pred, truth, mask)
         for name, pred in outputs.items()
     }
-    ref = scores['B1a']['per_target']
+    ref = scores['MeanPool']['per_target']
 
     print(f'Synthetic CRISPRi | {test.name} | {len(targets)} targets | {len(genes)} genes')
     print(f'{len(train)} training studies | {len(calibration)} calibration studies | CPU')
     print()
-    print('Gains relative to B1a. Intervals resample targets within the test study.')
+    print('Gains relative to MeanPool. Intervals resample targets within the test study.')
     print('Arm          WMSE-pb       MSE    WMSE gain [95% CI]       MSE gain   Verdict       Metrics')
     print('-' * 105)
     for name, score in scores.items():
         w, m = score['wmse_pb'], score['mse']
         prefix = f'{name:<10} {w:9.5f} {m:9.5f}'
-        if name == 'B1a':
+        if name == 'MeanPool':
             print(f'{prefix}    reference')
             continue
         per = score['per_target']
@@ -222,7 +222,7 @@ def main() -> None:
 
     cap = conformal_study_cap(len(calibration))
     print()
-    print('Oracle slope uses test truth for diagnosis only.')
+    print('Retrospective slope uses test truth for diagnosis only.')
     print('Sign accuracy uses |observed log2FC| >= 0.5 as a synthetic large-effect proxy.')
     print(f'Coverage uses rank 4/6 with five calibration studies. Finite rank ceiling {cap:.2%}.')
     print('Coverage is descriptive because study noise and amplitude vary by design.')

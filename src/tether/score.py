@@ -122,9 +122,10 @@ def split_half_drf(
 ) -> dict:
     """Split-half dynamic-range fraction (DRF) diagnostic for WMSE-pb and plain MSE.
 
-    DRF = 1 - L(half_B, half_A) / L(baseline_B, half_A).
-    Defaults `baseline_b` to `PM_B` (across-target mean of `Y_half_b`).
-    A context is flagged `calibrated` when median WMSE-pb DRF >= 0.20.
+    Computes DRF = 1 - L(half_A, half_B) / L(baseline_B, half_B), evaluating duplicate
+    half A and `baseline_b` against assessment half B (matching manuscript Methods).
+    Defaults `baseline_b` to `PanelMean_B` (across-target mean of `Y_half_b`).
+    A screen is flagged `calibrated` when median WMSE-pb DRF >= 0.20.
     """
     YA = np.asarray(Y_half_a, dtype=np.float64)
     YB = np.asarray(Y_half_b, dtype=np.float64)
@@ -134,17 +135,17 @@ def split_half_drf(
     else:
         base = np.broadcast_to(np.asarray(baseline_b, dtype=np.float64), YB.shape)
 
-    W = wmse_pb_weights(YA, Gm)
+    W = wmse_pb_weights(YB, Gm)
     out: dict[str, dict] = {}
     for metric in ("wmse_pb", "mse"):
         drfs = []
-        for i in range(YA.shape[0]):
+        for i in range(YB.shape[0]):
             if metric == "wmse_pb":
-                ltd = wmse_pb_loss(YB[i], YA[i], Gm[i], W[i])
-                lbase = wmse_pb_loss(base[i], YA[i], Gm[i], W[i])
+                ltd = wmse_pb_loss(YA[i], YB[i], Gm[i], W[i])
+                lbase = wmse_pb_loss(base[i], YB[i], Gm[i], W[i])
             else:
-                ltd = plain_mse_loss(YB[i], YA[i], Gm[i])
-                lbase = plain_mse_loss(base[i], YA[i], Gm[i])
+                ltd = plain_mse_loss(YA[i], YB[i], Gm[i])
+                lbase = plain_mse_loss(base[i], YB[i], Gm[i])
             drfs.append(1.0 - ltd / lbase if (np.isfinite(lbase) and lbase > 0.0) else float("nan"))
         arr = np.asarray(drfs, dtype=np.float64)
         med = float(np.nanmedian(arr))

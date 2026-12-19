@@ -5,8 +5,8 @@ Scope
 -----
 This licence applies to the original, author-generated data files distributed
 inside `data/` in `tether-crispri`:
-  - `data/figure_source_data/*.csv` (19 figure source-data summary tables)
-  - `data/public_numbers.yaml` (2,340 verified manuscript summary numbers;
+  - `data/figure_source_data/*.csv` (17 figure source-data summary tables)
+  - `data/manuscript_summary.yaml` (curated verified manuscript summary metrics;
     15 per-context basal-expression and forecast entries for unreleased final
     evaluation contexts D, E, and F are excluded)
   - `data/thp1_step6_results/*.json` (4 SHA-256-pinned summary JSON files from

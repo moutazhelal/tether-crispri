@@ -1,5 +1,5 @@
 """Nested out-of-study (opt, a) calibration and closed-form 10-20-target
-destination pilot amplitude calibration (with optional R6 plain-MSE guard).
+target cell type pilot amplitude calibration (with optional R6 plain-MSE guard).
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .score import wmse_pb_weights
 R6_THRESHOLD = -0.005
 B_GRID: list[float] = [round(0.80 + 0.02 * i, 2) for i in range(71)]
 
-# Standard source-name -> cell-line map matching stage_a.FAMILY and v2cand_core_x.ROW785_ADDED
+# Standard source-name -> cell-line map covering the 12 core and 3 additional public screens
 # (note: VIP / VIPerturb is a K562 line and is excluded whenever Replogle is held out).
 DEFAULT_SOURCE_LINES: dict[str, str] = {
     "HCT116": "HCT116",
@@ -84,7 +84,7 @@ class CalibrationResult:
 
 @dataclass(frozen=True)
 class PilotCalibrationResult:
-    """Row 818 pilot-only destination calibration result."""
+    """Pilot-only target-context calibration result."""
 
     opt: int
     shrink: tuple[float, float] | None
@@ -155,9 +155,9 @@ def fit_global_calibration(
     """Choose global (opt, a) minimizing WMSE-pb across calibration families.
 
     Matches `freeze.py:882-908`, `strict_audit.py:480-518`, and `r780_two_scalar.py:63-99`:
-      - `objective="matched"` (default; used in frozen A3 row 740 and frozen V row 770b):
+      - `objective="matched"` (default; used in frozen Tether-v1 and Tether-v2):
         weights each family `f` by `1 / b1a_family_loss[f]` before summing `(oA, oB, oC)`.
-      - `objective="absolute"` (row 739 legacy): unweighted sum over families (`w_f = 1.0`).
+      - `objective="absolute"` (legacy unweighted objective): unweighted sum over families (`w_f = 1.0`).
 
     Each value in `study_option_abc` has shape `(n_options, 3)` containing the family's
     context-equal, target-equal mean `(oA, oB, oC)`.
@@ -169,8 +169,8 @@ def fit_global_calibration(
     if objective == "matched":
         if b1a_family_loss is None:
             raise ValueError(
-                "objective='matched' requires b1a_family_loss (per-family B1a WMSE-pb loss); "
-                "pass objective='absolute' only for row 739 unweighted calibration."
+                "objective='matched' requires b1a_family_loss (per-family MeanPool WMSE-pb loss); "
+                "pass objective='absolute' only for legacy unweighted calibration."
             )
         missing = [f for f in study_option_abc if f not in b1a_family_loss]
         if missing:
@@ -270,7 +270,7 @@ def fit_calibration_from_stats(
     opt_list = list(options) if options is not None else sorted(opts_present)
     min_opt = min(opts_present)
 
-    # Family B1a denominators lw[f], lp[f] at min_opt (matching r780_two_scalar.py:69-70)
+    # Family MeanPool denominators lw[f], lp[f] at min_opt (matching r780_two_scalar.py:69-70)
     lw: dict[str, float] = {}
     lp: dict[str, float] = {}
     if objective == "matched":
@@ -337,7 +337,7 @@ def fit_calibration_from_stats(
 
 
 def _choose_unconstrained(Xw: np.ndarray, two_scalar: bool = False) -> tuple[int, float, float]:
-    """Row 816 closed-form unconstrained pilot selection (r816_pilot.py:61-77)."""
+    """Closed-form unconstrained pilot amplitude selection."""
     S = Xw.sum(axis=0)
     best: tuple[float, int, float, float] | None = None
     for o in range(S.shape[0]):
@@ -364,7 +364,7 @@ def _choose_r6(
     thr: float = R6_THRESHOLD,
     literal: bool = False,
 ) -> dict:
-    """Row 817 / Row 818 R6 plain-MSE-guarded closed-form pilot selection (r817_pilot_r6.py:54-90)."""
+    """Plain-MSE-guarded closed-form pilot amplitude selection."""
     Sw, Sp = Xw.sum(axis=0), Xp.sum(axis=0)
     lref = float(quadratic_loss(Sp[ref[0]], ref[1], 1.0))
     lb1 = float(np.sum(b1a_plain_losses))
@@ -429,7 +429,7 @@ def calibrate_pilot(
     literal: bool = False,
     shrink_grid: Sequence[tuple[float, float] | None] = SHRINK_GRID,
 ) -> PilotCalibrationResult:
-    """Row 818 deployable pilot-only calibration on 10-20 measured destination pilot targets.
+    """Deployable pilot-only calibration on 10-20 measured pilot targets in the target cell type.
 
     Computes leave-one-out WMSE-pb weights strictly inside the pilot targets (never reading any
     non-pilot response), then chooses `(opt, a[, b])` in closed form with optional R6 plain-MSE guard.

@@ -1,19 +1,19 @@
-# DRAFT CITATION FILE — update ORCIDs, affiliations, date-released, and Zenodo DOI at v1.0.0
+# DRAFT CITATION FILE — add ORCIDs, date-released, and Zenodo DOI at v1.0.0
 cff-version: 1.2.0
-message: "DRAFT awaiting final author confirmation (ORCIDs, affiliations, Zenodo DOI) before public v1.0.0 release."
-title: "tether-crispri: Calibrated Shrinkage Pooling and Empirical Transfer Boundaries for Zero-Shot CRISPRi Perturbation Prediction"
+message: "DRAFT awaiting ORCIDs and Zenodo DOI before public v1.0.0 release."
+title: "tether-crispri: Calibrated Shrinkage Pooling and Transfer Boundaries for Zero-Shot CRISPRi Perturbation Prediction"
 type: software
 version: "1.0.0rc1"
-# date-released: "2026-12-17"  # [SET AT PUBLIC v1.0.0 RELEASE]
+# date-released: "2026-12-19"  # [SET AT PUBLIC v1.0.0 RELEASE]
 authors:
   - family-names: "Helal"
     given-names: "Moutaz"
     email: "moutaz.helal@uni-wuerzburg.de"
-    affiliation: "Mildred Scheel Early Career Center (MSNZ), University Hospital Würzburg, Würzburg, Germany [CONFIRM]"
+    affiliation: "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg, Würzburg, Germany"
     # orcid: "https://orcid.org/0000-0000-0000-0000"  # [AUTHOR TO ADD ORCID]
   - family-names: "Riedel"
     given-names: "Angela"
-    affiliation: "Mildred Scheel Early Career Center (MSNZ), University Hospital Würzburg & Theodor Boveri Institute, University of Würzburg, Würzburg, Germany [CONFIRM]"
+    affiliation: "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg; Theodor Boveri Institute, Department of Biochemistry and Molecular Biology, Biocenter, University of Würzburg, Würzburg, Germany"
     # orcid: "https://orcid.org/0000-0000-0000-0000"  # [AUTHOR TO ADD ORCID]
 license: MIT
 repository-code: "https://github.com/moutazhelal/tether-crispri"
@@ -27,14 +27,14 @@ keywords:
   - zero-shot transfer
 identifiers:
   - type: url
-    value: "https://osf.io/fum8c"
-    description: "OSF Pre-Registration PUB-E03-DEF (embargoed to 2027-12-31)"
-  - type: url
     value: "https://osf.io/ysm5p"
-    description: "OSF Pre-Registration PUB-E03-FB (embargoed to 2027-12-31)"
-  - type: url
-    value: "https://osf.io/a5gsy"
-    description: "OSF Pre-Registration PUB-E03-V2 (embargoed to 2027-12-31)"
+    description: "OSF Pre-Registration: Blind HCASMC evaluation (embargoed to 2027-12-31)"
   - type: url
     value: "https://osf.io/7nf9v"
-    description: "OSF Pre-Registration PUB-E03-THP1 (embargoed to 2027-12-31)"
+    description: "OSF Pre-Registration: Blind stimulated THP-1 macrophage evaluation (embargoed to 2027-12-31)"
+  - type: url
+    value: "https://osf.io/fum8c"
+    description: "OSF Pre-Registration: Pending Arc final contexts, Tether-v1 (embargoed to 2027-12-31)"
+  - type: url
+    value: "https://osf.io/a5gsy"
+    description: "OSF Pre-Registration: Pending Arc final contexts, Tether-v2 (embargoed to 2027-12-31)"
