@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tether-crispri"
-version = "1.0.0rc1"
+version = "1.0.0"
 description = "Calibrated shrinkage pooling (CPOOL), bounded residual transfer (Tether-v1 / Tether-v2), and boundary diagnostics for zero-shot CRISPRi perturbation prediction."
 readme = "README.md"
 license = { text = "MIT" }
@@ -23,7 +23,7 @@ keywords = [
     "transfer-learning",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
     "Operating System :: POSIX :: Linux",

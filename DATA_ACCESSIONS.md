@@ -32,15 +32,15 @@ No raw single-cell expression matrices (`.h5ad`) or third-party model weights ar
 
 | Cohort (OSF Protocol ID) | Cohort & Context | Assay / Modality | Public Accession | OSF Pre-Registration | Upstream Terms |
 |---|---|---|---|---|---|
-| **HCASMC** | IGVF / Quertermous lab — HCASMC-hTERT (`sample_B2` replicate/library, `n = 971` targets) | Parse Biosciences split-pool CRISPRi | IGVF `IGVFDS6248NDUW` (matrices `IGVFFI5999NXAF`, `IGVFFI9007DBZO`; guides `IGVFFI0488LTQU`) | `https://osf.io/ysm5p` (embargoed to 31 Dec 2027) | IGVF Data Sharing Policy Case 1 (unrestricted public release; `controlled_access = false`) |
-| **THP-1** | Yao et al. (2024) — PMA-differentiated THP-1 macrophages + 3 h LPS (`n = 563` evaluated targets) | 10x Genomics 3' conventional CRISPRi | GEO `GSE221321` / sample `GSM6858449` (`GSM6858449_KD_conventional.h5ad.gz`) | `https://osf.io/7nf9v` (embargoed to 31 Dec 2027) | Public GEO deposit; cite Yao et al. (2024) *Nat. Biotechnol.* `10.1038/s41587-023-01964-9` |
-| **Pending Arc D/E/F** | Arc Institute VCC 2026 final test contexts `D`, `E`, `F` (`3 × 300` targets; outcomes **unreleased/pending**) | Confidential until Arc release | Official Arc `vcc` CLI / Virtual Cell Atlas bucket (when released) | `https://osf.io/fum8c` & `https://osf.io/a5gsy` (embargoed to 31 Dec 2027) | Arc VCC 2026 Official Rules & Terms of Use (zero `D/E/F` profiles or identities deposited here) |
+| **HCASMC** | IGVF / Quertermous lab — HCASMC-hTERT (`sample_B2` replicate/library, `n = 971` targets) | Parse Biosciences split-pool CRISPRi | IGVF `IGVFDS6248NDUW` (matrices `IGVFFI5999NXAF`, `IGVFFI9007DBZO`; guides `IGVFFI0488LTQU`) | `https://osf.io/ysm5p` (public at bioRxiv v1 release) | IGVF Data Sharing Policy Case 1 (unrestricted public release; `controlled_access = false`) |
+| **THP-1** | Yao et al. (2024) — PMA-differentiated THP-1 macrophages + 3 h LPS (`n = 563` evaluated targets) | 10x Genomics 3' conventional CRISPRi | GEO `GSE221321` / sample `GSM6858449` (`GSM6858449_KD_conventional.h5ad.gz`) | `https://osf.io/7nf9v` (public at bioRxiv v1 release) | Public GEO deposit; cite Yao et al. (2024) *Nat. Biotechnol.* `10.1038/s41587-023-01964-9` |
+| **Pending Arc D/E/F** | Arc Institute VCC 2026 final test contexts `D`, `E`, `F` (`3 × 300` targets; outcomes **unreleased/pending**) | Confidential until Arc release | Official Arc `vcc` CLI / Virtual Cell Atlas bucket (when released) | `https://osf.io/fum8c` & `https://osf.io/a5gsy` (public at bioRxiv v1 release) | Arc VCC 2026 Official Rules & Terms of Use (zero `D/E/F` profiles or identities deposited here) |
 
 ---
 
 ## 3. Auxiliary Reference & External Comparator Sources (Not Redistributed)
 
-- **Canonical `18,533`-gene axis & union `5`-CPM gate (`11,961` genes):** Genes with mean control `CPM > 5` in at least one of the three Arc Institute VCC 2026 validation contexts (`A`, `B`, `C`; `panel_id: vcc2026-val-1`, Arc Challenge Terms).
+- **Canonical `18,533`-gene axis & union `5`-CPM gate (`11,961` genes):** Genes with mean control `CPM >= 5` in at least one of the three Arc Institute VCC 2026 validation contexts (`A`, `B`, `C`; `panel_id: vcc2026-val-1`, Arc Challenge Terms).
 - **HGNC symbol alias map:** Derived from public CC0 `hgnc_complete_set.txt` (HUGO Gene Nomenclature Committee, `https://www.genenames.org/download/statistics-and-files/`).
 - **External published comparators:**
   - `PIE` — Verma et al. (2026), DOI `10.64898/2026.10.02.756297` (Hugging Face `arcinstitute/PIE_replogle_xdataset`; code `github.com/ArcInstitute/pie`).

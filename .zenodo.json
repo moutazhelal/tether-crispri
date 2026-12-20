@@ -1,18 +1,15 @@
 {
-  "_status": "DRAFT — fill ORCIDs and remove _status before minting Zenodo DOI at v1.0.0.",
   "title": "tether-crispri: Calibrated Shrinkage Pooling and Transfer Boundaries for Zero-Shot CRISPRi Perturbation Prediction",
   "upload_type": "software",
-  "description": "Standalone reference implementation of calibrated shrinkage pooling (CPOOL) and its two learned extensions (Tether-v1 and Tether-v2) for zero-shot CRISPRi transcriptional response prediction on targets profiled in at least one reference screen, plus evaluation utilities (WMSE-pb, plain MSE, NMAE, Direction REACH@90%, split-half DRF) and boundary diagnostics. Pre-registered OSF protocols: osf.io/ysm5p, osf.io/7nf9v, osf.io/fum8c, osf.io/a5gsy.",
+  "description": "Standalone reference implementation of calibrated shrinkage pooling (CPOOL and CPOOL-15) and its two learned extensions (Tether-v1 and Tether-v2) for zero-shot CRISPRi transcriptional response prediction on targets profiled in at least one reference screen, plus evaluation utilities (WMSE-pb, plain MSE, NMAE, Direction REACH@90%, split-half DRF) and boundary diagnostics. Pre-registered OSF protocols: osf.io/ysm5p, osf.io/7nf9v, osf.io/fum8c, osf.io/a5gsy.",
   "creators": [
     {
       "name": "Helal, Moutaz",
-      "affiliation": "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg, Würzburg, Germany",
-      "orcid": "0000-0000-0000-0000 [AUTHOR TO FILL]"
+      "affiliation": "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg, Würzburg, Germany"
     },
     {
       "name": "Riedel, Angela",
-      "affiliation": "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg; Theodor Boveri Institute, Department of Biochemistry and Molecular Biology, Biocenter, University of Würzburg, Würzburg, Germany",
-      "orcid": "0000-0000-0000-0000 [AUTHOR TO FILL]"
+      "affiliation": "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg; Theodor Boveri Institute, Department of Biochemistry and Molecular Biology, Biocenter, University of Würzburg, Würzburg, Germany"
     }
   ],
   "license": "MIT",

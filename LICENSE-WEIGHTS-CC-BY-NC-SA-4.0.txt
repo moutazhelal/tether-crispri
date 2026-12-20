@@ -4,7 +4,7 @@ Licence Notice for Future Pre-Trained Checkpoints and X-Atlas/Orion Derived Tabl
 Status
 ------
 No pre-trained model weights, derived upstream source tables, or Zenodo weight
-deposits are bundled in `tether-crispri` v1.0.0rc1. This notice defines the
+deposits are bundled in `tether-crispri` v1.0.0. This notice defines the
 confirmed licence partition for a planned, separate academic Zenodo archive to
 be published once upstream licence verification is complete.
 

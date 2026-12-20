@@ -76,7 +76,7 @@ class ConformalCoverageResult:
         hi: Upper 95% target-bootstrap confidence limit.
         n_covered: Number of covered test targets.
         n_total: Number of evaluated test targets.
-        finite_sample_cap: Optional finite calibration-study rank ceiling.
+        finite_sample_cap: Optional Dunn et al. (2023) k / (k + 1) finite-rank reference.
     """
 
     coverage: float
@@ -268,15 +268,16 @@ def oracle_amplitude_slope(
 
 
 def conformal_study_cap(n_cal_studies: int) -> float:
-    """Return the largest finite rank level for exchangeable studies.
+    """Return the Dunn et al. (2023) k / (k + 1) finite-rank reference level.
 
     Args:
         n_cal_studies: Number of independent calibration studies.
 
     Returns:
-        The finite-sample rank ceiling n / (n + 1), following the
-        study-exchangeable setting of Dunn, Wasserman & Ramdas (2023).
-        Observed empirical coverage may exceed this level.
+        The finite-rank reference n / (n + 1) for obtaining nontrivial sets
+        under a group-level study-exchangeable construction (Dunn, Wasserman
+        & Ramdas, 2023). Observed empirical target-pooled coverage may exceed
+        or fall below this reference.
 
     Raises:
         ValueError: If the study count is not a positive integer.

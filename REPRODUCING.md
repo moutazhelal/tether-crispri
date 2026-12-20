@@ -26,7 +26,7 @@ python3 scripts/audit_public_release.py
 
 ## 2. Fast Synthetic Smoke Benchmark (< 10 Seconds on CPU)
 
-Run the self-contained synthetic CRISPRi cohort demo, which builds synthetic source screens, fits `CPOOL` (calibrated shrinkage pooling) and a small `Tether-v1` cosine-loss residual denoiser, evaluates `WMSE-pb` (response-weighted pseudobulk MSE) and plain `MSE`, runs paired target bootstrap contrasts with `95%` and Bonferroni-adjusted (`97.5%` at the demo's `m = 2`) intervals, checks metric sign agreement, and estimates the retrospective amplitude multiplier `m*` (`1.0` = well-calibrated; `< 1` = over-amplified) and finite-sample study-exchangeable conformal cap (`k / (k + 1)`):
+Run the self-contained synthetic CRISPRi cohort demo, which builds synthetic source screens, fits `CPOOL` (calibrated shrinkage pooling) and a small `Tether-v1` cosine-loss residual denoiser, evaluates `WMSE-pb` (response-weighted pseudobulk MSE) and plain `MSE`, runs paired target bootstrap contrasts with `95%` and Bonferroni-adjusted (`97.5%` at the demo's `m = 2`) intervals, checks metric sign agreement, and estimates the retrospective amplitude multiplier `m*` (`1.0` = well-calibrated; `< 1` = over-amplified) and Dunn et al. (2023) finite-rank reference (`k / (k + 1)`):
 
 ```bash
 python3 examples/run_toy_benchmark.py
@@ -97,7 +97,7 @@ Paths may be absolute or relative to the manifest file.
 | Source table (`format: "npz"`) | `.npz` | `targets` (1D strings), `n_cells` (or `n`, cell counts per target), and either **precomputed** (`delta` or `y` `[T, G]`, `basal` `[G]`, optional `avail` `[G]` bool) or **pooled raw counts** (`sums` `[T, G]` including a `"non-targeting"` row, optional `avail` `[G]` bool) |
 | Source table (`format: "gwps"`) | `.h5ad` | Replogle pseudobulk `.h5ad` with `var["gene_name"]`, `obs["num_cells_filtered"]` (or `num_cells_unfiltered`), and `_`-delimited target symbols in `obs_names` (including a control label) |
 | `target_controls.npz` | `.npz` | `basal` (`[G]` mean control CPM), `genes` (`[G]` canonical gene symbols), optional `avail` (`[G]` bool), optional `gate` (`[G]` bool) |
-| `union_5cpm_gate.npy` (or `.npz`) | `.npy` / `.npz` | 1D boolean mask (`[G]`) of genes with mean control `CPM > 5` in at least one reference context (if `.npz`, stored under key `gate`) |
+| `union_5cpm_gate.npy` (or `.npz`) | `.npy` / `.npz` | 1D boolean mask (`[G]`) of genes with mean control `CPM >= 5` in at least one reference context (if `.npz`, stored under key `gate`) |
 | `genes_18533.txt` / `target_list.txt` | plain text | One canonical gene symbol per line |
 | `hgnc_own_gene_map.json` | JSON | Flat `{"old_or_alias_symbol": "canonical_symbol"}` object (or wrapped under key `"map"`), built from public CC0 `hgnc_complete_set.txt` (`prev_symbol` / `alias_symbol` → `symbol`, downloadable from `https://www.genenames.org/download/statistics-and-files/`). The frozen `Tether-v2` alias map had `SHA-256 08df6617…`. |
 

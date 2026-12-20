@@ -1,23 +1,19 @@
-# DRAFT CITATION FILE — add ORCIDs, date-released, and Zenodo DOI at v1.0.0
 cff-version: 1.2.0
-message: "DRAFT awaiting ORCIDs and Zenodo DOI before public v1.0.0 release."
+message: "If you use this software or curated benchmark summary, please cite it using the metadata below."
 title: "tether-crispri: Calibrated Shrinkage Pooling and Transfer Boundaries for Zero-Shot CRISPRi Perturbation Prediction"
 type: software
-version: "1.0.0rc1"
-# date-released: "2026-12-19"  # [SET AT PUBLIC v1.0.0 RELEASE]
+version: "1.0.0"
+date-released: "2026-12-20"
 authors:
   - family-names: "Helal"
     given-names: "Moutaz"
     email: "moutaz.helal@uni-wuerzburg.de"
     affiliation: "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg, Würzburg, Germany"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"  # [AUTHOR TO ADD ORCID]
   - family-names: "Riedel"
     given-names: "Angela"
     affiliation: "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg; Theodor Boveri Institute, Department of Biochemistry and Molecular Biology, Biocenter, University of Würzburg, Würzburg, Germany"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"  # [AUTHOR TO ADD ORCID]
 license: MIT
 repository-code: "https://github.com/moutazhelal/tether-crispri"
-# doi: "10.5281/zenodo.XXXXXXX"  # [MINT ON ZENODO AT RELEASE]
 keywords:
   - CRISPRi
   - Perturb-seq
@@ -28,13 +24,13 @@ keywords:
 identifiers:
   - type: url
     value: "https://osf.io/ysm5p"
-    description: "OSF Pre-Registration: Blind HCASMC evaluation (embargoed to 2027-12-31)"
+    description: "OSF Pre-Registration: Blind HCASMC evaluation (made public upon bioRxiv v1 release)"
   - type: url
     value: "https://osf.io/7nf9v"
-    description: "OSF Pre-Registration: Blind stimulated THP-1 macrophage evaluation (embargoed to 2027-12-31)"
+    description: "OSF Pre-Registration: Blind stimulated THP-1 macrophage evaluation (made public upon bioRxiv v1 release)"
   - type: url
     value: "https://osf.io/fum8c"
-    description: "OSF Pre-Registration: Pending Arc final contexts, Tether-v1 (embargoed to 2027-12-31)"
+    description: "OSF Pre-Registration: Pending Arc final contexts, Tether-v1 (made public upon bioRxiv v1 release)"
   - type: url
     value: "https://osf.io/a5gsy"
-    description: "OSF Pre-Registration: Pending Arc final contexts, Tether-v2 (embargoed to 2027-12-31)"
+    description: "OSF Pre-Registration: Pending Arc final contexts, Tether-v2 (made public upon bioRxiv v1 release)"

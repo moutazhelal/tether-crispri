@@ -6,7 +6,7 @@ Strict provenance & isolation:
     `data/thp1_step6_results/` before plotting.
   - Uses Liberation Sans typography and the harmonized Muted Editorial palette
     matching the bioRxiv v1 manuscript figures.
-  - Visually separates the three independent pre-registered primary test families
+  - Visually separates the three separately pre-registered primary test families
     (CPOOL, Tether-v1, Tether-v2) and marks metric-sign disagreements explicitly.
 
 Outputs:
@@ -185,7 +185,7 @@ def main() -> None:
             ax_a.errorbar(m, y - 0.16, xerr=[[m - m_lo], [m_hi - m]], fmt="D", mfc="white", mec=m_col, ecolor=m_col, ms=3.3, elinewidth=0.95, capsize=1.5, zorder=4)
 
         v_col = COL["FAIL"] if outcome.startswith("Refuted") else (COL["MUTED"] if outcome == "Inconclusive" else COL["PASS"])
-        ax_a.text(21.2, y, f"{w:+.2f}% {outcome}", fontsize=6.2, fontweight="bold" if outcome != "Inconclusive" else "normal", color=v_col, va="center", ha="left", zorder=5)
+        ax_a.text(21.2, y, f"{w:+.2f}% {outcome}".replace("-", "−"), fontsize=6.2, fontweight="bold" if outcome != "Inconclusive" else "normal", color=v_col, va="center", ha="left", zorder=5)
 
     ax_a.set_yticks(yticks_a)
     ax_a.set_yticklabels(ylabels_a, fontsize=6.4)
@@ -208,8 +208,8 @@ def main() -> None:
         ("EB-ash (+shared)", i6["EB_ash_plus_s__aW_vs_B1a"], COL["EXT"], False),
         ("RE-IVW (+shared)", i6["RE_IVW_shrink__aW_vs_B1a"], COL["EXT"], False),
         ("CellularAI full (+shared)", i6["CAI_full_plus_s__aW_vs_B1a"], COL["EXT"], False),
-        ("Unconstrained OLS (unit)", i6["Rhaister_OLS__a1_vs_B1a"], COL["V1"], False),
-        ("Unconstrained OLS (cal.)*", i6["Rhaister_OLS__aW_vs_B1a"], COL["AMBER"], True),
+        ("Rhaister-O OLS (uncal.)", i6["Rhaister_OLS__a1_vs_B1a"], COL["V1"], False),
+        ("Rhaister-O OLS (cal.)*", i6["Rhaister_OLS__aW_vs_B1a"], COL["AMBER"], True),
     ]
 
     y_pos_b = np.arange(len(peers_b))[::-1]
@@ -265,8 +265,8 @@ def main() -> None:
     ax_c1.set_xlim(0, 104)
     ax_c1.set_xticks([0, 25, 50, 75, 100])
     ax_c1.grid(axis="x", color=COL["GRID"], lw=0.5, zorder=0)
-    ax_c1.set_xlabel("Conformal cov. (%) [cap 83.3%, nom. 90%]", fontsize=6.1)
-    ax_c1.set_title("c   Conformal coverage & DE sign", loc="left", fontweight="bold", pad=5)
+    ax_c1.set_xlabel("Empirical cov. (%) [5/6 ref. 83.3%, nom. 90%]", fontsize=6.1)
+    ax_c1.set_title("c   Empirical coverage & DE sign", loc="left", fontweight="bold", pad=5)
 
     pa48 = app_5["5e_nmae_direction_reach90"]["per_arm_all48"]
     drf_w = app_5["5a_split_half_drf"]["all_evaluated_563"]["wmse_pb_vs_PM_B"]["median_drf"]
@@ -287,18 +287,19 @@ def main() -> None:
     ax_c2.set_xlim(0, 68)
     ax_c2.set_xticks([0, 25, 50])
     ax_c2.grid(axis="x", color=COL["GRID"], lw=0.5, zorder=0)
-    ax_c2.set_xlabel(f"DE sign accuracy (%)  |  DRF = {drf_w:.3f}", fontsize=6.1)
+    drf_str = f"{drf_w:.3f}".replace("-", "−")
+    ax_c2.set_xlabel(f"DE sign accuracy (%)  |  DRF = {drf_str}", fontsize=6.1)
 
     handles = [
         Line2D([0], [0], marker="o", color=COL["V"], lw=1.1, ms=4.0, label="WMSE-pb (primary in a; 95% CI)"),
         Line2D([0], [0], marker="D", mfc="white", mec="#5C6873", color="#5C6873", lw=0.9, ms=3.3, label="Plain MSE (secondary; 95% CI)"),
-        Line2D([0], [0], marker="|", color=COL["INK"], lw=0, ms=6.0, mew=1.2, label="98.33% Bonferroni lower bound"),
+        Line2D([0], [0], marker="|", color=COL["INK"], lw=0, ms=6.0, mew=1.2, label="98.33% Bonferroni CI lower bound"),
         Line2D([0], [0], marker="D", mfc="white", mec=COL["AMBER"], color=COL["AMBER"], lw=0.9, ms=3.3, label="Metric sign disagreement*"),
     ]
     fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.045), columnspacing=1.2, handletextpad=0.5)
     fig.text(
         0.5, 0.008,
-        "*Opposite signs between WMSE-pb and plain MSE (Tether-v2 vs Ridge: -3.81% vs +18.88%; Unconstrained OLS cal.: +8.62% vs -1.42%): no uniform gain across genes.",
+        "*Opposite signs between WMSE-pb and plain MSE (Tether-v2 vs Ridge: −3.81% vs +18.88%; Rhaister-O OLS cal.: +8.62% vs −1.42%): no uniform gain across genes.",
         ha="center", va="bottom", fontsize=5.9, color=COL["MUTED"], style="italic",
     )
 

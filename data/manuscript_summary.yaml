@@ -26,6 +26,8 @@ cross_validation_6_families:
   vs_MeanPool_plain_mse_pct:
     CPOOL: 27.5
     Tether_v1: 26.9
+    Tether_v2: 27.3
+    Tether_v2_ci95: [26.0, 28.6]
     Ridge: -43.9
     NoChange: 30.8
   split_half_drf_wmse_pb:
@@ -62,17 +64,21 @@ blind_hcasmc:
     CPOOL: 13.1
     Tether_v2: 13.9
     Tether_v2_no_teloHAEC: 13.7
+    NoChange: {d_rel: 11.71, ci95: [9.47, 14.29], plain_mse: 42.76}
+    PanelMean: {d_rel: 13.30, ci95: [11.07, 15.84], plain_mse: 41.47}
+    shared_mean_only_12screen: {d_rel: 13.46, plain_mse: 41.54}
     CPOOL_15_joint_6family: {d_rel: 13.82, ci95: [11.78, 16.26]}
     Tether_v1_vs_CPOOL: {d_rel: -0.41, ci95: [-0.47, -0.34]}
     Tether_v2_vs_CPOOL_15_joint: {d_rel: 0.09, ci95: [-0.41, 0.45]}
-    Tether_v2_vs_CPOOL_15_anchored: {d_rel: -0.88, ci95: [-1.22, -0.60]}
+    Tether_v2_vs_CPOOL_15_fixed_amp: {d_rel: -0.88, ci95: [-1.22, -0.60]}
   diagnostics:
     split_half_drf_wmse_pb: -0.254
     split_half_drf_plain_mse: -0.919
-    ngc_exact_half_depth_pct: 28.7
-    ngc_full_depth_approx_pct: 19.1
-    retrospective_multiplier_Tether_v1_wmse_pb: 0.43
-    retrospective_multiplier_Tether_v1_plain_mse: 0.065
+    ngc_same_depth_halfB_pct: 17.6
+    ngc_full_depth_div4_approx_pct: 19.1
+    ngc_full_depth_div2_pct: 28.7
+    retrospective_residual_amplitude_a_star_Tether_v1_wmse_pb: 0.433
+    retrospective_residual_amplitude_a_star_Tether_v1_plain_mse: 0.065
     de_auprc_CPOOL_15: 0.0705
     de_auprc_Tether_v2: 0.0699
     de_auprc_MeanPool: 0.0492
@@ -102,12 +108,16 @@ blind_thp1_lps:
   pre_registered_secondary_diagnostics:
     split_half_drf_wmse_pb_vs_PanelMean: -0.376
     split_half_drf_plain_mse_vs_PanelMean: -1.012
-    conformal_exchangeability_ceiling_pct: 83.3
+    conformal_finite_rank_ref_5of6_pct: 83.3
     conformal_coverage_wmse_pb_pct: {Tether_v1: 74.6, Tether_v2: 74.1}
     conformal_coverage_plain_mse_pct: {Tether_v1: 28.8, Tether_v2: 32.5}
     de_sign_accuracy_pct: {MeanPool: 52.4, Tether_v1: 40.7, CPOOL_15: 40.0, Tether_v2: 34.8, Ridge: 24.7}
     de_auprc: {MeanPool: 0.0290, CPOOL_15: 0.0410, Tether_v2: 0.0358}
     Tether_v2_vs_CPOOL_15_wmse_pb_pct: 0.56
+    Tether_v2_vs_CPOOL_15_fixed_amp_wmse_pb_pct: 0.35
+    Tether_v2_15_vs_12_pool_wmse_pb_pct: 0.12
+    MeanPool_15_vs_12_wmse_pb_pct: 1.84
+    CPOOL_15_vs_MeanPool_15_wmse_pb_pct: 1.92
     Tether_v2_vs_control_blind_wmse_pb_pct: 0.008
 
 transfer_boundaries_and_compute:

@@ -6,8 +6,8 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/moutazhelal/tether-crispri/ci.yml?style=flat-square&label=CI&color=3E7C6B)](https://github.com/moutazhelal/tether-crispri/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-2B5C7A?style=flat-square&logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/version-1.0.0rc1-6A7885?style=flat-square)
-![Status](https://img.shields.io/badge/status-bioRxiv%20v1%20pre--release-B5853E?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.0.0-6A7885?style=flat-square)
+![Status](https://img.shields.io/badge/status-bioRxiv%20v1-B5853E?style=flat-square)
 [![Code License: MIT](https://img.shields.io/badge/code-MIT-3E7C6B?style=flat-square)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-6A7885?style=flat-square)](LICENSE-DATA-CC-BY-4.0.txt)
 
@@ -18,7 +18,7 @@
 ---
 
 > [!NOTE]
-> **Pre-release staging (`v1.0.0rc1`):** This repository accompanies the `bioRxiv v1` preprint. It provides the standalone Python package, boundary-diagnostics toolkit, a curated manuscript summary (`data/manuscript_summary.yaml`), `17` figure source-data CSV tables, and `4` SHA-256-pinned summary JSON files from the blind stimulated THP-1 macrophage evaluation. **No trained `.pt` checkpoints, raw `.h5ad` single-cell matrices, or unreleased final-test files are bundled here.** Author ORCIDs and the versioned Zenodo DOI will be added at `v1.0.0` (see [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)).
+> **Release scope (`v1.0.0`):** This repository accompanies the `bioRxiv v1` preprint. It provides the standalone Python package, boundary-diagnostics toolkit, a curated manuscript summary (`data/manuscript_summary.yaml`), `17` figure source-data CSV tables, and `4` SHA-256-pinned summary JSON files from the blind stimulated THP-1 macrophage evaluation. **No trained `.pt` checkpoints, raw `.h5ad` single-cell matrices, or unreleased final-test files are bundled here.**
 
 > **Preprint:** Helal, M. & Riedel, A. *Calibrated Shrinkage Pooling and Transfer Boundaries for Zero-Shot CRISPRi Perturbation Prediction* (bioRxiv preprint, 2026).
 
@@ -54,18 +54,18 @@ We combined statistical shrinkage with response calibration in a non-neural meth
 > **Read before interpreting or reusing predictions:**
 > - **Profiled targets only:** Predictions cover only targets profiled in at least one reference screen; targets absent from every reference screen are returned as zeros (recorded in `missing_targets`).
 > - **No pooling across cell types:** Every blind cohort is evaluated separately; no population-level claims across untested cell types are made.
-> - **Pseudobulk `log2FC` by default:** Synthetic single-cell count generation distorted marginal gene distributions in `H1` (`-4.088` control-to-replicate MMD gap units vs shifted real controls; `-3.120` even at the true perturbation mean).
+> - **Pseudobulk `log2FC` by default:** Synthetic single-cell count generation worsened 50-PC multivariate single-cell distributional fidelity in `H1` (`-4.088` control-to-replicate MMD gap units vs shifted real controls; `-3.120` even at the true perturbation mean).
 
 ### Pre-Registered Protocols (Open Science Framework, OSF)
 
-All four pre-registered study protocols are archived on OSF Registries under embargo until **31 December 2027**. A third blind evaluation on unreleased Arc Virtual Cell Challenge 2026 final contexts (`D`, `E`, `F`) awaits public data release and is planned for version 2 of the preprint (zero `D/E/F` identities, profiles, or outcomes exist in this repository).
+All four pre-registered study protocols are archived on OSF Registries and scheduled to be made public upon bioRxiv v1 release. A third blind evaluation on unreleased Arc Virtual Cell Challenge 2026 final contexts (`D`, `E`, `F`) awaits public data release and is planned for version 2 of the preprint (zero `D/E/F` identities, profiles, or outcomes exist in this repository).
 
 | Cohort / Scope | OSF Link | Status |
 | :--- | :--- | :--- |
-| Blind Parse HCASMC (`n = 971` targets; pre-registered primary tests for `Tether-v1`) | [osf.io/ysm5p](https://osf.io/ysm5p) | Completed (embargoed to 31 Dec 2027) |
-| Blind 10x stimulated THP-1 macrophages (`n = 563` targets; 3 separate primary test families for `CPOOL`, `Tether-v1`, `Tether-v2`) | [osf.io/7nf9v](https://osf.io/7nf9v) | Completed (embargoed to 31 Dec 2027) |
-| Pending blind Arc final contexts (`D`, `E`, `F` — `Tether-v1`) | [osf.io/fum8c](https://osf.io/fum8c) | Embargoed; awaiting Arc data release |
-| Pending blind Arc final contexts (`D`, `E`, `F` — `Tether-v2`) | [osf.io/a5gsy](https://osf.io/a5gsy) | Embargoed; awaiting Arc data release |
+| Blind Parse HCASMC (`n = 971` targets; pre-registered primary tests for `Tether-v1`) | [osf.io/ysm5p](https://osf.io/ysm5p) | Completed (public at bioRxiv v1 release) |
+| Blind 10x stimulated THP-1 macrophages (`n = 563` targets; 3 separately pre-registered primary test families for `CPOOL`, `Tether-v1`, `Tether-v2`) | [osf.io/7nf9v](https://osf.io/7nf9v) | Completed (public at bioRxiv v1 release) |
+| Pending blind Arc final contexts (`D`, `E`, `F` — `Tether-v1`) | [osf.io/fum8c](https://osf.io/fum8c) | Pending Arc data release (public at bioRxiv v1 release) |
+| Pending blind Arc final contexts (`D`, `E`, `F` — `Tether-v2`) | [osf.io/a5gsy](https://osf.io/a5gsy) | Pending Arc data release (public at bioRxiv v1 release) |
 
 ---
 
@@ -77,8 +77,8 @@ All four pre-registered study protocols are archived on OSF Registries under emb
 | Cohort | Evaluation Tier | `WMSE-pb` vs `MeanPool` | Plain `MSE` vs `MeanPool` | Key Transfer Boundary / Finding |
 | :--- | :--- | :---: | :---: | :--- |
 | **Grouped cross-validation** (5 studies / 6 cell families: `HCT116`, `HEK293T`, `K562`, `KOLF2.1J`, `H1`, `CD4+`) | Development (inspected) | `CPOOL` `+7.3%`, `Tether-v1` `+7.7%`, `Tether-v2` `+9.2%` `[8.6%, 9.9%]` | `CPOOL` `+27.5%`, `Tether-v1` `+26.9%` | Negative split-half `DRF` in every non-`H1` screen with single-cell counts (`-0.127` to `-0.211`); passive control effects `<= 0.22` pp vs `13.7` pp for target identity; retrospective multipliers `0.53–2.02` |
-| **HCASMC** (Parse split-pool, `n = 971` targets) | Blind Cohort 1 (pre-registered primary: `Tether-v1` only) | `Tether-v1` `+12.8%` `[10.8%, 15.2%]` (**Supported**; also beat `Ridge` `+14.5%` and `PIE` `+17.1%`); additional: `CPOOL` `+13.1%`, `Tether-v2` `+13.9%`, `CPOOL-15` `+13.82%` | `Tether-v1` `+34.9%` (additional) | `Tether-v1` vs `CPOOL` `-0.41%`; `Tether-v2` vs `CPOOL-15` `+0.09%`; split-half `DRF = -0.254`; retrospective `m* = 0.43` (`Tether-v1`); `3.28x` cross-study residual spread |
-| **Stimulated THP-1 macrophages** (10x 3' + 3 h LPS, `n = 563` targets, median `n_eff = 2,799.1`) | Blind Cohort 2 (3 separate pre-registered primary test families) | `CPOOL` `+3.47%`, `Tether-v1` `+3.33%`, `Tether-v2` `+4.27%` (all **Supported** vs `MeanPool` & `NoChange`) | `CPOOL` `+12.08%`, `Tether-v1` `+11.36%`, `Tether-v2` `+12.71%` (pre-registered secondary) | Only `Tether-v2` beat `PanelMean` (`+0.99%`) & `Tether-v1` (`+0.98%`, `0%` margin); **`Tether-v2` vs `Ridge` `-3.81%` Refuted on `WMSE-pb` vs `+18.88%` on plain `MSE` (no uniform gain)**; split-half `DRF = -0.376`; conformal coverage `28.8%–74.6%` (below `83.3%` cap); DE sign accuracy `< 50%` (`Tether-v2` `34.8%`) |
+| **HCASMC** (Parse split-pool, `n = 971` targets) | Blind Cohort 1 (pre-registered primary: `Tether-v1` only) | `Tether-v1` `+12.8%` `[10.8%, 15.2%]` (**Supported**; also beat `Ridge` `+14.5%` and `PIE` `+17.1%`); additional: `CPOOL` `+13.1%`, `Tether-v2` `+13.9%`, `CPOOL-15` `+13.82%`, `PanelMean` `+13.30%`, `NoChange` `+11.71%` | `Tether-v1` `+34.9%` (additional) | Shared-mean-only reached `+13.46%`; `Tether-v1` vs `CPOOL` `-0.41%`; `Tether-v2` vs `CPOOL-15` `+0.09%`; split-half `DRF = -0.254`; retrospective residual amplitude `a* = 0.433` (`Tether-v1`; `0.44x` frozen); `3.28x` cross-study residual spread |
+| **Stimulated THP-1 macrophages** (10x 3' + 3 h LPS, `n = 563` targets, median `n_eff = 2,799.1`) | Blind Cohort 2 (3 separately pre-registered primary test families) | `CPOOL` `+3.47%`, `Tether-v1` `+3.33%`, `Tether-v2` `+4.27%` (all **Supported** vs `MeanPool` & `NoChange`) | `CPOOL` `+12.08%`, `Tether-v1` `+11.36%`, `Tether-v2` `+12.71%` (pre-registered secondary) | Only `Tether-v2` beat `PanelMean` (`+0.99%`) & `Tether-v1` (`+0.98%`, `0%` margin); **`Tether-v2` vs `Ridge` `-3.81%` Refuted on `WMSE-pb` vs `+18.88%` on plain `MSE` (no uniform gain)**; split-half `DRF = -0.376`; empirical 90% coverage `28.8%–74.6%` (below `83.3%` `5/6` finite-rank reference); DE sign accuracy `< 50%` (`Tether-v2` `34.8%`) |
 
 ---
 
@@ -210,7 +210,7 @@ tether-crispri/
 │   ├── calibrate.py            # Inverse-MeanPool-loss nested/global calibration, holdout rules, pilot scale
 │   ├── predict.py              # End-to-end CPOOL / cpool-open / Tether-v1 / Tether-v2 prediction & toy bench
 │   ├── score.py                # WMSE-pb, plain MSE, NMAE, Direction REACH@90%, split-half DRF
-│   ├── diagnostics.py          # Paired target bootstrap (95% & Bonferroni), metric disagreement, m*, conformal cap, DE sign
+│   ├── diagnostics.py          # Paired target bootstrap (95% & Bonferroni), metric disagreement, m*, finite-rank ref, DE sign
 │   └── cli.py                  # CLI: `predict`, `fit`, `calibrate-pilot`, `score`, `smoke-test`
 ├── tests/                      # Standalone unit, guard, and diagnostics tests
 ├── examples/
@@ -228,7 +228,7 @@ tether-crispri/
 ├── .github/workflows/ci.yml    # GitHub Actions CI (Python 3.11 & 3.12)
 ├── environment.yml             # Standalone Conda/Mamba environment specification
 ├── pyproject.toml              # Package metadata and `tether` CLI entry point
-├── CITATION.cff / .zenodo.json # Draft citation and Zenodo metadata (ORCIDs & DOI locked at v1.0.0)
+├── CITATION.cff / .zenodo.json # Machine-readable citation and Zenodo release metadata (v1.0.0)
 ├── LICENSE                     # MIT License (Python code, tests, and scripts)
 ├── LICENSE-DATA-CC-BY-4.0.txt  # CC BY 4.0 licence for original summary data in `data/`
 └── LICENSE-WEIGHTS-CC-BY-NC-SA-4.0.txt  # CC BY-NC-SA 4.0 licence for planned future weights deposit
@@ -242,7 +242,6 @@ tether-crispri/
 | [DATA_ACCESSIONS.md](DATA_ACCESSIONS.md) | All 15 public reference screens & blind cohorts with paper DOIs, accessions, cell types, and upstream licences |
 | [PARITY_AND_LIMITATIONS.md](PARITY_AND_LIMITATIONS.md) | Audited numerical parity vs frozen publication runs and explicit unchecked boundaries |
 | [DOME_CHECKLIST.md](DOME_CHECKLIST.md) | Walsh et al. (2021) 21-item DOME (Data, Optimization, Model, Evaluation) ML checklist |
-| [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) | Pre-release sign-off items before tagging `v1.0.0` (removed at public release) |
 
 ---
 
@@ -268,9 +267,9 @@ To keep code and documentation readable while preserving exact traceability to t
 | **`NoChange`** | `B0` | Zero-change baseline predicting `log2` fold change `= 0` for every gene. |
 | **`HCASMC`** | `PUB-E03-FB` / `FB` | Blind Parse split-pool CRISPRi cohort (`n = 971` targets, `https://osf.io/ysm5p`). |
 | **`THP-1`** | `PUB-E03-THP1` | Blind 10x 3' stimulated THP-1 macrophage CRISPRi cohort (`n = 563` targets, `https://osf.io/7nf9v`). |
-| **`WMSE-pb` & plain `MSE`** | `WMSE-pb`, `MSE` | Response-weighted pseudobulk MSE (emphasizing strongly responding genes) and equal-weight MSE across all eligible genes. |
+| **`WMSE-pb` & plain `MSE`** | `WMSE-pb`, `MSE` | Response-weighted pseudobulk MSE (weighting genes by observed response magnitude, emphasizing genes with large observed deviations) and equal-weight MSE across all eligible genes. |
 | **`DRF` & `n_eff`** | `DRF`, `n_eff` | Split-half dynamic-range fraction `1 - L(half_A, half_B) / L(PanelMean_B, half_B)` (`< 0.20` flags noise-limited screens); effective weighted gene count `1 / sum(w_g^2)`. |
-| **`m*`** | `m*` | Retrospective outcome-fitted amplitude multiplier (`1.0` = well-calibrated; `< 1` = over-amplified; unavailable prospectively). |
+| **`m*` / `a*`** | `m*`, `a*` | Retrospective outcome-fitted full-prediction multiplier (`m*`) or residual-only amplitude (`a*`, holding shared mean `s(t)` fixed); unavailable prospectively. |
 
 ---
 
@@ -282,7 +281,7 @@ The authors (Moutaz Helal and Angela Riedel) defined the research scope, scienti
 
 ## Citation
 
-Machine-readable draft citation metadata is provided in [CITATION.cff](CITATION.cff) (ORCIDs, preprint DOI, and Zenodo DOI will be added upon `v1.0.0` release):
+Machine-readable citation metadata is provided in [CITATION.cff](CITATION.cff) (preprint and versioned Zenodo DOIs will be added upon public posting):
 
 ```bibtex
 @article{helal2026tether,
@@ -296,7 +295,7 @@ Machine-readable draft citation metadata is provided in [CITATION.cff](CITATION.
 
 ## Licences
 
-- **Python code, tests, and scripts:** [MIT License](LICENSE) (Copyright © 2026 Moutaz Helal and Angela Riedel; institutional copyright-holder wording to be confirmed before `v1.0.0`).
+- **Python code, tests, and scripts:** [MIT License](LICENSE) (Copyright © 2026 Moutaz Helal and Angela Riedel).
 - **Original summary data & figure source CSVs (`data/`):** [CC BY 4.0](LICENSE-DATA-CC-BY-4.0.txt) (also the target licence for the preprint).
 - **Planned future pre-trained checkpoints (not bundled here):** [CC BY-NC-SA 4.0](LICENSE-WEIGHTS-CC-BY-NC-SA-4.0.txt), to be archived separately on Zenodo pending upstream licence checks.
 - **Upstream third-party datasets:** Not redistributed here; see [DATA_ACCESSIONS.md](DATA_ACCESSIONS.md).

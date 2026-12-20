@@ -224,7 +224,7 @@ def main() -> None:
     print()
     print('Retrospective slope uses test truth for diagnosis only.')
     print('Sign accuracy uses |observed log2FC| >= 0.5 as a synthetic large-effect proxy.')
-    print(f'Coverage uses rank 4/6 with five calibration studies. Finite rank ceiling {cap:.2%}.')
+    print(f'Coverage uses rank 4/6 with five calibration studies. Dunn et al. finite-rank reference {cap:.2%}.')
     print('Coverage is descriptive because study noise and amplitude vary by design.')
     print(f'CPU pipeline elapsed {perf_counter() - start:.2f} s')
 
