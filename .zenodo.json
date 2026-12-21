@@ -5,11 +5,13 @@
   "creators": [
     {
       "name": "Helal, Moutaz",
-      "affiliation": "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg, Würzburg, Germany"
+      "affiliation": "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg, Würzburg, Germany",
+      "orcid": "0000-0002-9561-1669"
     },
     {
       "name": "Riedel, Angela",
-      "affiliation": "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg; Theodor Boveri Institute, Department of Biochemistry and Molecular Biology, Biocenter, University of Würzburg, Würzburg, Germany"
+      "affiliation": "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg; Theodor Boveri Institute, Department of Biochemistry and Molecular Biology, Biocenter, University of Würzburg, Würzburg, Germany",
+      "orcid": "0009-0006-9411-4210"
     }
   ],
   "license": "MIT",

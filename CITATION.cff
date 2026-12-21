@@ -9,9 +9,11 @@ authors:
     given-names: "Moutaz"
     email: "moutaz.helal@uni-wuerzburg.de"
     affiliation: "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg, Würzburg, Germany"
+    orcid: "https://orcid.org/0000-0002-9561-1669"
   - family-names: "Riedel"
     given-names: "Angela"
     affiliation: "Mildred Scheel Early Career Centre (MSNZ) for Cancer Research Würzburg, University Hospital Würzburg and University of Würzburg; Theodor Boveri Institute, Department of Biochemistry and Molecular Biology, Biocenter, University of Würzburg, Würzburg, Germany"
+    orcid: "https://orcid.org/0009-0006-9411-4210"
 license: MIT
 repository-code: "https://github.com/moutazhelal/tether-crispri"
 keywords:
