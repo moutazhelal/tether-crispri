@@ -25,7 +25,7 @@ Following Walsh et al. (2021) *Nature Methods* (`10.1038/s41592-021-01205-4`), t
 | **O2** | **Regularization & bounds** | Identity initialization (zero output layer), bounded multiplicative gain `[0.80, 1.25]` and additive residual `[-0.10, +0.10]`, Adam (`lr = 0.002`, `6` epochs, batch `32`, `600` perturbations/context, `seed = 0`), no dropout/weight decay/gradient clipping; Stouffer-`Z` shrinkage preserves residual RMS. |
 | **O3** | **Hyperparameter tuning** | Inner cross-validation fits exclude both outer held-out and calibration studies; `(κ, w_0)` selected from a compact grid and amplitude `a` fitted by inverse-`MeanPool`-loss (`1 / L_MeanPool`) family-weighted `WMSE-pb`. |
 | **O4** | **Selection & multiplicity** | Development search history, internal `RPE1` check, separate blind test families (`CPOOL`, `Tether-v1`, `Tether-v2`), and Bonferroni `alpha/3` bounds on `THP-1` `MeanPool` tests document model selection and multiplicity. |
-| **O5** | **Diagnostic fit checks** | Plain-MSE checks, control permutations, control-blind variants, paired-state probes (`Astrocytes`, `WTC-11`), panel-order invariance checks, and retrospective amplitude multipliers (`m*`) probe failure modes. |
+| **O5** | **Diagnostic fit checks** | Plain-MSE checks, control permutations, control-blind variants, paired cell-state screens (`Astrocytes`, `WTC-11`), panel-order invariance checks, and retrospective amplitude multipliers (`m*`) probe failure modes. |
 
 ---
 
